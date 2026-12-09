@@ -1,0 +1,2082 @@
+{
+  "variable": "temperature_2m_previous_day2",
+  "unit": "\u00b0C",
+  "sha256": "dc0582441dcc091937c415846244ace413943654d2ee45515d23fa1540dd21d1",
+  "sources": {
+    "Toronto": [
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-03-01&end_date=2021-03-31",
+        "retrieved_at_utc": "2026-12-03T03:17:30.904916+00:00",
+        "sha256": "c795ac72f95a56290a7b198fc52e16dea03132c2146f7aab513182cf97446b64",
+        "utc_hours": 744,
+        "null_temperatures": 576
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-04-01&end_date=2021-04-30",
+        "retrieved_at_utc": "2026-12-03T03:17:31.608522+00:00",
+        "sha256": "919a68f158cb5f34d32fa071ebd3747097b0864c52c0a2e0ad722485c0e5a0b1",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-05-01&end_date=2021-05-31",
+        "retrieved_at_utc": "2026-12-03T03:17:32.357301+00:00",
+        "sha256": "aaf04b6e8dc2206c18c0cf4d453418ced7122dbb86d0ebd9ab7f63febafc78b5",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-06-01&end_date=2021-06-30",
+        "retrieved_at_utc": "2026-12-03T03:17:33.272890+00:00",
+        "sha256": "36c5964b9fe40db6a64626afea59cf4c2e4d5086bd610799336772b4eff53676",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-07-01&end_date=2021-07-31",
+        "retrieved_at_utc": "2026-12-03T03:17:34.126702+00:00",
+        "sha256": "7dbaf144d0df387f57df79ef8b3b025cfb576a69df81c7590d977e89ca93d967",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-08-01&end_date=2021-08-31",
+        "retrieved_at_utc": "2026-12-03T03:17:34.995110+00:00",
+        "sha256": "d394071800a1b8f6898e914372545dac6501a27b8945dd9fcd657419a5c15f7c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-09-01&end_date=2021-09-30",
+        "retrieved_at_utc": "2026-12-03T03:17:35.893611+00:00",
+        "sha256": "355e82c9de0c4b2cb464acc98f3cf9f44f1821cc548a5b8023035863f89ef98a",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-10-01&end_date=2021-10-31",
+        "retrieved_at_utc": "2026-12-03T03:17:36.734784+00:00",
+        "sha256": "8134fb4607863df04e2bc6e53ef89d88741d3ff2cfccb4af33807ab66b0cab1f",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-11-01&end_date=2021-11-30",
+        "retrieved_at_utc": "2026-12-03T03:17:37.609023+00:00",
+        "sha256": "5a32bb855c47f9433b2795c5196916d64f8ff1d9306b6b2f3468d7f7de874512",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-12-01&end_date=2021-12-31",
+        "retrieved_at_utc": "2026-12-03T03:17:38.518922+00:00",
+        "sha256": "e0fd2f081c674feeac8a18d4757bfe6e796f0603ee040922923ca8c01aa2f801",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-01-01&end_date=2022-01-31",
+        "retrieved_at_utc": "2026-12-03T03:17:39.348500+00:00",
+        "sha256": "483733edeae69581a09676b510bd6f299e4e7b9a3d890eb763934dfa218922bc",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-02-01&end_date=2022-02-28",
+        "retrieved_at_utc": "2026-12-03T03:17:40.230785+00:00",
+        "sha256": "65b8c259313107535cd0d350b04a1d7ba72cdb372bb8026b7ab223ea6f1facf5",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-03-01&end_date=2022-03-31",
+        "retrieved_at_utc": "2026-12-03T03:17:41.138165+00:00",
+        "sha256": "14bf9f17f392f72c49c5c726fee3841e0819fc2860d20c3a26ba1b0c1f7526ba",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-04-01&end_date=2022-04-30",
+        "retrieved_at_utc": "2026-12-03T03:17:41.956751+00:00",
+        "sha256": "0e053c28b3a440fcc19037a2b4fc5fa99e41d8946fdfff218fb7da62f1175d2c",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-05-01&end_date=2022-05-31",
+        "retrieved_at_utc": "2026-12-03T03:17:42.858080+00:00",
+        "sha256": "3ebdfeb3ab53db2f215d9696ff7a3ed81debcfda638b068e8e9a22dbda788280",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-06-01&end_date=2022-06-30",
+        "retrieved_at_utc": "2026-12-03T03:17:43.761201+00:00",
+        "sha256": "1b23366da62c180922c9d430fc4eda6a03888577659b77f6b269b0688cdb485e",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-07-01&end_date=2022-07-31",
+        "retrieved_at_utc": "2026-12-03T03:17:44.749211+00:00",
+        "sha256": "6c84a1538d2a2907b19b534bf66efeac876f233f1e0f20b1a66ae7a55db8ca03",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-08-01&end_date=2022-08-31",
+        "retrieved_at_utc": "2026-12-03T03:17:45.820445+00:00",
+        "sha256": "0fd716dbf656961ee9d7e6772ba05b47bd43bf2ee68a19969c850d5b99ce4643",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-09-01&end_date=2022-09-30",
+        "retrieved_at_utc": "2026-12-03T03:17:46.692279+00:00",
+        "sha256": "003db3bc26e0e3490ad91d9da5650ab6aa139158c2651677bae180c2ba04fda2",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-10-01&end_date=2022-10-31",
+        "retrieved_at_utc": "2026-12-03T03:17:47.588205+00:00",
+        "sha256": "364e5f945bf61bd1a0a85ac0cf707e8993e4fec3d3ec744e1e6182dda4389ab7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-11-01&end_date=2022-11-30",
+        "retrieved_at_utc": "2026-12-03T03:17:48.481085+00:00",
+        "sha256": "e09ed5bc7cd7d1e84286e40c17ed40343450cffef047a21b11f17901ce35e19c",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-12-01&end_date=2022-12-31",
+        "retrieved_at_utc": "2026-12-03T03:17:49.291960+00:00",
+        "sha256": "aeefda4e00fdc7b5b161cc0a2d23c9076f9fb414908dcadd6f1a2d319709096e",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-01-01&end_date=2023-01-31",
+        "retrieved_at_utc": "2026-12-03T03:17:50.201218+00:00",
+        "sha256": "1ffb2ea0284f829be9001085f359a5329a953d363ae4bedd70a55a4af5611dd9",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-02-01&end_date=2023-02-28",
+        "retrieved_at_utc": "2026-12-03T03:17:51.099008+00:00",
+        "sha256": "f7b788b0f627443475e18273c096f91370eac504f7768cd05f77755e85d4c0d5",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-03-01&end_date=2023-03-31",
+        "retrieved_at_utc": "2026-12-03T03:17:51.926311+00:00",
+        "sha256": "04adb51ac05455f45858d223f8a55d87439dd9fac60664b06bec4641ac6143a4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-04-01&end_date=2023-04-30",
+        "retrieved_at_utc": "2026-12-03T03:17:52.813010+00:00",
+        "sha256": "fa9b422bba329d6b5ae4c22355af6586b7159c0a7d1e4ba63e3b7c6e203c13b0",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-05-01&end_date=2023-05-31",
+        "retrieved_at_utc": "2026-12-03T03:17:53.720726+00:00",
+        "sha256": "a0e947f81ec23610842b0bca404c0976632f26402209cfb9264d14c9fb459a1a",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-06-01&end_date=2023-06-30",
+        "retrieved_at_utc": "2026-12-03T03:17:54.539737+00:00",
+        "sha256": "00d8338e12348e5f7d7c98365649f420a2af96652fa51206d73dcbc7637fd283",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-07-01&end_date=2023-07-31",
+        "retrieved_at_utc": "2026-12-03T03:17:55.434476+00:00",
+        "sha256": "7c1c9e46247b30d54a18c044b7ad0c9f09cda91c17e849772c8b19d72a916e68",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-08-01&end_date=2023-08-31",
+        "retrieved_at_utc": "2026-12-03T03:17:56.345314+00:00",
+        "sha256": "0abf01f0ce15fe9ee37d51d14ec22d0b4640f0040afe2d00e2c4b8820ade1cfb",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-09-01&end_date=2023-09-30",
+        "retrieved_at_utc": "2026-12-03T03:17:57.170474+00:00",
+        "sha256": "d00cc0af6edfa713dfd1610b4dd900dca15496b6f0ab4fd787edae933f76650d",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-10-01&end_date=2023-10-31",
+        "retrieved_at_utc": "2026-12-03T03:17:58.062993+00:00",
+        "sha256": "825ac9f373d3645dd430bc2f7442dfcdffadc339c9bf14e0e0ba96afe1221db1",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-11-01&end_date=2023-11-30",
+        "retrieved_at_utc": "2026-12-03T03:17:59.301772+00:00",
+        "sha256": "75e30e3e0f717f44cbd1ebf3c9a2ccdcebd5801a3c45586d2f3bfc6eac41417c",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-12-01&end_date=2023-12-31",
+        "retrieved_at_utc": "2026-12-03T03:18:00.163378+00:00",
+        "sha256": "83c159ecd002881f0410ccdb12cadae175cb96e88c266a5580cd2bd3b950043c",
+        "utc_hours": 744,
+        "null_temperatures": 48
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-01-01&end_date=2024-01-31",
+        "retrieved_at_utc": "2026-12-03T03:18:01.129087+00:00",
+        "sha256": "e33b78c200e1972cae712a6e16ea5c540c9855b1b6368b6b76f0369b8a7d1c67",
+        "utc_hours": 744,
+        "null_temperatures": 468
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-02-01&end_date=2024-02-29",
+        "retrieved_at_utc": "2026-12-03T03:18:01.887876+00:00",
+        "sha256": "a6fa5ba43d8e5724f0954646e522fb927c18f6b536c263cb2b5db96fad696ea3",
+        "utc_hours": 696,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-03-01&end_date=2024-03-31",
+        "retrieved_at_utc": "2026-12-03T03:18:02.845992+00:00",
+        "sha256": "2becfdb8b461c583dd707265445c68ba6b7a9af1fae2d03204f87d3158368365",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-04-01&end_date=2024-04-30",
+        "retrieved_at_utc": "2026-12-03T03:18:03.686239+00:00",
+        "sha256": "0e0605376dd48bdb55110ff252d47448274c76e749f713626fa003ed3148cfa6",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-05-01&end_date=2024-05-31",
+        "retrieved_at_utc": "2026-12-03T03:18:04.502243+00:00",
+        "sha256": "f30d81fd99bede2762b181a00cf8e817ab74092b6cc0d642e96a85834f5806ed",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-06-01&end_date=2024-06-30",
+        "retrieved_at_utc": "2026-12-03T03:18:05.400528+00:00",
+        "sha256": "4452ba3053d63bbd3608d1f6ff15b5188a32cdc53f66141e40803a8b0f8857c2",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-07-01&end_date=2024-07-31",
+        "retrieved_at_utc": "2026-12-03T03:18:06.304448+00:00",
+        "sha256": "d05c2604883c2fc1b8b5fbda1c455097fd059b92c761b2d9290e46aa4ed3f717",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-08-01&end_date=2024-08-31",
+        "retrieved_at_utc": "2026-12-03T03:18:07.127918+00:00",
+        "sha256": "3c7ed6cbba6e949729a4fb2bc544b4c603d4406ebab0a33b4f67a3a5c6d47b52",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-09-01&end_date=2024-09-30",
+        "retrieved_at_utc": "2026-12-03T03:18:08.016802+00:00",
+        "sha256": "b22e0118536546e20c6d8aaead979a61bc913c4c46e316888908e285e5fa6dce",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-10-01&end_date=2024-10-31",
+        "retrieved_at_utc": "2026-12-03T03:18:08.929451+00:00",
+        "sha256": "cc4a9f5c86c8699bb302274e7c715831d69a8717fbc1b9f086a0efc47461d49c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-11-01&end_date=2024-11-30",
+        "retrieved_at_utc": "2026-12-03T03:18:09.755981+00:00",
+        "sha256": "a3e38fffa30c8a286c764d2d7fbfe187425180356575399a6c2e6778307b7c96",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-12-01&end_date=2024-12-31",
+        "retrieved_at_utc": "2026-12-03T03:18:10.643778+00:00",
+        "sha256": "62a11a069912764c966c06a5f7a6ebc37c0f815860ee4f224d8c961f96949775",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-01-01&end_date=2025-01-31",
+        "retrieved_at_utc": "2026-12-03T03:18:11.547442+00:00",
+        "sha256": "0c94f4de45630860e0cf13d2a2e4702da50c471347f2cb7c017720f3677bb6b8",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-02-01&end_date=2025-02-28",
+        "retrieved_at_utc": "2026-12-03T03:18:12.419582+00:00",
+        "sha256": "c6ffd1581efe2ac2d20f537f44b5f69615729b814cf02a0d7192a6414a55aa5c",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-03-01&end_date=2025-03-31",
+        "retrieved_at_utc": "2026-12-03T03:18:13.265086+00:00",
+        "sha256": "8cbecdb5ccb3798c5f8fab086011e64f5a6aedc62924a00321ca453d2c2fd57b",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-04-01&end_date=2025-04-30",
+        "retrieved_at_utc": "2026-12-03T03:18:14.168291+00:00",
+        "sha256": "dbfe9b851f31e760a4d6519e31e1ed9bd209bcf2867aac424d35793172b9c29f",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-05-01&end_date=2025-05-31",
+        "retrieved_at_utc": "2026-12-03T03:18:15.004811+00:00",
+        "sha256": "3c9c00191b7750f6fec0da78797cafea896c7290da436afaf326aec762379f3b",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-06-01&end_date=2025-06-30",
+        "retrieved_at_utc": "2026-12-03T03:18:15.884618+00:00",
+        "sha256": "4342c2b66aa244bb16d0e7f076cce624d2f891458111a8d46aa733e0264aca1d",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-07-01&end_date=2025-07-31",
+        "retrieved_at_utc": "2026-12-03T03:18:16.936105+00:00",
+        "sha256": "6917768c597e2b900528163a77b1b37076710964498d729c560eb1e6816867c6",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-08-01&end_date=2025-08-31",
+        "retrieved_at_utc": "2026-12-03T03:18:18.032973+00:00",
+        "sha256": "f7b2424ec48d700b778078aa2ec31b1131b89f646b46fba1053b65e62057706d",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-09-01&end_date=2025-09-30",
+        "retrieved_at_utc": "2026-12-03T03:18:18.886569+00:00",
+        "sha256": "0bddbf97051f7820483d35c50f33e7dc8e761268bc429d2641eab0bfa4131136",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-10-01&end_date=2025-10-31",
+        "retrieved_at_utc": "2026-12-03T03:18:19.722728+00:00",
+        "sha256": "0b58c4df3cbec12fa005fa11b5ead2b0c335eb747c3b8f55195029743f47c293",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-11-01&end_date=2025-11-30",
+        "retrieved_at_utc": "2026-12-03T03:18:20.665107+00:00",
+        "sha256": "c33670d730310e4ce67cd1e04eb16b21e278d1c252107a26835cfec076c2cd47",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-12-01&end_date=2025-12-31",
+        "retrieved_at_utc": "2026-12-03T03:18:21.508833+00:00",
+        "sha256": "34ff55acfd710ba9c08b6c4acf8b5b5281ad7341f3e792ca2f1e07b4b90af4e7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2026-01-01&end_date=2026-01-01",
+        "retrieved_at_utc": "2026-12-03T03:18:22.188061+00:00",
+        "sha256": "9a1b07e71f62defa30dada1d35464e33e3114bd5752785c1330ae7bbd0c67d20",
+        "utc_hours": 24,
+        "null_temperatures": 0
+      }
+    ],
+    "Ottawa": [
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-03-01&end_date=2021-03-31",
+        "retrieved_at_utc": "2026-12-04T17:37:44.822091+00:00",
+        "sha256": "41d87b4701014edfdf39565a205347e870c15a3144a6bb2140e3e754ae00ed7d",
+        "utc_hours": 744,
+        "null_temperatures": 576
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-04-01&end_date=2021-04-30",
+        "retrieved_at_utc": "2026-12-04T17:37:45.621042+00:00",
+        "sha256": "ab12b8aa28784bf3daad90cf442e1c540654760fa9d4ff2dfceeb4f0f7bb9429",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-05-01&end_date=2021-05-31",
+        "retrieved_at_utc": "2026-12-04T17:37:46.295584+00:00",
+        "sha256": "71fa2c4cffa550fa234aeffd2f5d401955fdd14e9cbb59bcc3360a04387930e4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-06-01&end_date=2021-06-30",
+        "retrieved_at_utc": "2026-12-04T17:37:47.177813+00:00",
+        "sha256": "4ca1fb3b6a18de29b42326109ae2b141809a4393c841cce8e9b7d291a0b822d8",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-07-01&end_date=2021-07-31",
+        "retrieved_at_utc": "2026-12-04T17:37:48.276087+00:00",
+        "sha256": "4d39d105b20ecc61d7dc1d090c0d7d31ff105602f67a9d881ce29e2d95e8f5e0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-08-01&end_date=2021-08-31",
+        "retrieved_at_utc": "2026-12-04T17:37:49.242943+00:00",
+        "sha256": "dd5c2e255315a28ce5d86a0442c75748bd080f552f920a29c7e70634c65cd33f",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-09-01&end_date=2021-09-30",
+        "retrieved_at_utc": "2026-12-04T17:37:50.021605+00:00",
+        "sha256": "34c7c78cf6307a6c42dcdd379b6e1fb7aaec4266a520977a808da0451893feb0",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-10-01&end_date=2021-10-31",
+        "retrieved_at_utc": "2026-12-04T17:37:51.115766+00:00",
+        "sha256": "f004c495cf8ea45c9ba42fc7e7eb53cccca5bbc44b2d7e07a9eb83c5759a1929",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-11-01&end_date=2021-11-30",
+        "retrieved_at_utc": "2026-12-04T17:37:51.862797+00:00",
+        "sha256": "c453c6cc8c5676679ea2d994e378c8c66547bcb6fd85a8352256984157c2d7b3",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-12-01&end_date=2021-12-31",
+        "retrieved_at_utc": "2026-12-04T17:37:52.728623+00:00",
+        "sha256": "4eb567fac9d1c3fba5f4865dc75d656d1f5d9ccdf158e57e5001a4423af03407",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-01-01&end_date=2022-01-31",
+        "retrieved_at_utc": "2026-12-04T17:37:53.549984+00:00",
+        "sha256": "1955d14066c0e236fefc3971e909d833600bb241b7be0ffaf4e7f3dfa37fc379",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-02-01&end_date=2022-02-28",
+        "retrieved_at_utc": "2026-12-04T17:37:54.442723+00:00",
+        "sha256": "431467d7fd5b8539c7359a878410152838a8981319904ef06c7143df69de95c6",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-03-01&end_date=2022-03-31",
+        "retrieved_at_utc": "2026-12-04T17:37:55.408035+00:00",
+        "sha256": "81614df7970576912032504535e2d71f1375c7c27cb315e7968066fb12675d7e",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-04-01&end_date=2022-04-30",
+        "retrieved_at_utc": "2026-12-04T17:37:56.191735+00:00",
+        "sha256": "8b0184e925eed48f562a2f6a05e19336ff687dfbdfa37a371a20fef5828e0eb4",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-05-01&end_date=2022-05-31",
+        "retrieved_at_utc": "2026-12-04T17:37:57.096617+00:00",
+        "sha256": "744b5d3031709d3d2893f58c21c77e171213ade45b89528cee4ab85198c745fc",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-06-01&end_date=2022-06-30",
+        "retrieved_at_utc": "2026-12-04T17:37:57.864044+00:00",
+        "sha256": "258223521db4b0a429d81cd2eaa5b72ac0ea4445dbece875d4dcbf4b0fd22dfb",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-07-01&end_date=2022-07-31",
+        "retrieved_at_utc": "2026-12-04T17:37:58.719435+00:00",
+        "sha256": "1307d2d4718e6e95c525d4631b601985b244a20ee9ff60039093e29df1f468df",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-08-01&end_date=2022-08-31",
+        "retrieved_at_utc": "2026-12-04T17:37:59.522449+00:00",
+        "sha256": "8604c61a003506759883b2563f9fe1e1af6aaa31195bb29696fe07484b6ce449",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-09-01&end_date=2022-09-30",
+        "retrieved_at_utc": "2026-12-04T17:38:00.431656+00:00",
+        "sha256": "4b4d385dbad88e5df263308486972b5160bad59114c16b76bff7034139396b1a",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-10-01&end_date=2022-10-31",
+        "retrieved_at_utc": "2026-12-04T17:38:01.174030+00:00",
+        "sha256": "bf71955c232eae8e2ce4a690f001b27cee3f46c260941a3393cb220e10e723e4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-11-01&end_date=2022-11-30",
+        "retrieved_at_utc": "2026-12-04T17:38:02.007798+00:00",
+        "sha256": "45123963b005570501d7f2824418e7fdf5d8252e66614bca1ccb26f15cd26c67",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-12-01&end_date=2022-12-31",
+        "retrieved_at_utc": "2026-12-04T17:38:02.768194+00:00",
+        "sha256": "19b44e8b7c116c14ac39f9e40daddf239c567b767071741c42db1b20ba461c23",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-01-01&end_date=2023-01-31",
+        "retrieved_at_utc": "2026-12-04T17:38:03.601995+00:00",
+        "sha256": "b231cad51558a8d085f06a087452aa7fc8ee56b7232285c5db0fcde6e08d098c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-02-01&end_date=2023-02-28",
+        "retrieved_at_utc": "2026-12-04T17:38:04.580797+00:00",
+        "sha256": "9aecd71d86da48faa19d6ac7e7ce98fe7643117f0d9bc5ec9078e50985d70930",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-03-01&end_date=2023-03-31",
+        "retrieved_at_utc": "2026-12-04T17:38:05.344114+00:00",
+        "sha256": "d02201cc100857a8a83f8d83ed7ba5456d5616020312ab05a374836ec3e74fe4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-04-01&end_date=2023-04-30",
+        "retrieved_at_utc": "2026-12-04T17:38:06.109071+00:00",
+        "sha256": "91b2823fb291f032c9245bcb6393d074639cf50980c3ba387891d626306b3ced",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-05-01&end_date=2023-05-31",
+        "retrieved_at_utc": "2026-12-04T17:38:06.886389+00:00",
+        "sha256": "af5bb51f7b84d462253b2b7d9c17217672f099052d14f9f742a977974b59b692",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-06-01&end_date=2023-06-30",
+        "retrieved_at_utc": "2026-12-04T17:38:07.636116+00:00",
+        "sha256": "c329b6649317d35def1cd6add7a9863231b74ce48195ded5d7a8e49c8386b4bc",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-07-01&end_date=2023-07-31",
+        "retrieved_at_utc": "2026-12-04T17:38:08.552158+00:00",
+        "sha256": "d3f1e674f99f9f556d596ae53028df24277e2337f8a098132c58ebcb8ce2ce02",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-08-01&end_date=2023-08-31",
+        "retrieved_at_utc": "2026-12-04T17:38:09.300315+00:00",
+        "sha256": "e7774490d37b2b2cc1bac77b1f1478990b690c8662e52b9b84513a02ae11d83a",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-09-01&end_date=2023-09-30",
+        "retrieved_at_utc": "2026-12-04T17:38:10.139210+00:00",
+        "sha256": "22acf536ae53813a021861c681cb07265b573e9fc97d0957c492524392bf9a57",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-10-01&end_date=2023-10-31",
+        "retrieved_at_utc": "2026-12-04T17:38:10.881259+00:00",
+        "sha256": "8a6c4a2e7005afb8fd07f18ef23bc212b7313b332d22dad75e0982a4c5045af0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-11-01&end_date=2023-11-30",
+        "retrieved_at_utc": "2026-12-04T17:38:11.687497+00:00",
+        "sha256": "db7aebff8684a0835f223ed8b79efbdb85ac2d3c9fdf638ee547eb234f82429f",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-12-01&end_date=2023-12-31",
+        "retrieved_at_utc": "2026-12-04T17:38:12.435647+00:00",
+        "sha256": "ec73aaa7b9c1792f0d7e50178b2324d8c59eaaa047febb7da0bae2d9cf18bf31",
+        "utc_hours": 744,
+        "null_temperatures": 48
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-01-01&end_date=2024-01-31",
+        "retrieved_at_utc": "2026-12-04T17:38:13.282058+00:00",
+        "sha256": "f805ea3606ba45b5a5dd3cf9e3663c75d2bc3f4eeff94b952c5019f70c0ab009",
+        "utc_hours": 744,
+        "null_temperatures": 468
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-02-01&end_date=2024-02-29",
+        "retrieved_at_utc": "2026-12-04T17:38:14.020206+00:00",
+        "sha256": "f6b42e95038c8be957932fa148a884c628906fbed5627c6a853104e98dbaa958",
+        "utc_hours": 696,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-03-01&end_date=2024-03-31",
+        "retrieved_at_utc": "2026-12-04T17:38:14.824741+00:00",
+        "sha256": "8349b278b82c08d02eb5fb6f671d5b016f19e1d6013e196dd1faa331926d8e31",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-04-01&end_date=2024-04-30",
+        "retrieved_at_utc": "2026-12-04T17:38:15.586605+00:00",
+        "sha256": "06f70f4c13efde152ff3378f35eb22e489cdeb6efc746a6a6cf3753b5a6057f3",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-05-01&end_date=2024-05-31",
+        "retrieved_at_utc": "2026-12-04T17:38:16.344145+00:00",
+        "sha256": "0e7b631f2f49ab7435b99d97281d9bcfd9ec1e1d564aea3a7beeaefddfe27af2",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-06-01&end_date=2024-06-30",
+        "retrieved_at_utc": "2026-12-04T17:38:17.086795+00:00",
+        "sha256": "7e29c264f72bf7bc45d087669bda9b24118d698934dc9aa971a016496f6cfec6",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-07-01&end_date=2024-07-31",
+        "retrieved_at_utc": "2026-12-04T17:38:17.885672+00:00",
+        "sha256": "67af30a8b227d0f4ffc81166e1d9aa31a1d74602798923b764ed0dfc42b394c0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-08-01&end_date=2024-08-31",
+        "retrieved_at_utc": "2026-12-04T17:38:18.658877+00:00",
+        "sha256": "08ba38541a4572186cabbf227f96648b9c45cfe03907878931ca98701598b8dd",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-09-01&end_date=2024-09-30",
+        "retrieved_at_utc": "2026-12-04T17:38:19.828061+00:00",
+        "sha256": "54c02f37ea0920dbe6780b430dccfc7c1751363f6a5f1760f3a01d86df273a97",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-10-01&end_date=2024-10-31",
+        "retrieved_at_utc": "2026-12-04T17:38:20.929583+00:00",
+        "sha256": "9b4da95b4b20141b2b4efc8533538bc8201633df6b38623aacd0b0f32fdf7199",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-11-01&end_date=2024-11-30",
+        "retrieved_at_utc": "2026-12-04T17:38:21.941504+00:00",
+        "sha256": "ac55c185411fad6ea94163dfbf25328b47ea7960dc4a55ea72cae5a5c2ba8545",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-12-01&end_date=2024-12-31",
+        "retrieved_at_utc": "2026-12-04T17:38:22.729533+00:00",
+        "sha256": "226168d61595bd66e045c9e9a68df8ac8e59d957f2244d9eebb0aa75c222ff56",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-01-01&end_date=2025-01-31",
+        "retrieved_at_utc": "2026-12-04T17:38:23.470673+00:00",
+        "sha256": "7010b02c7d9ff14b4d7710bfdef037b7d6f8e554a643fb34ae1d76c1a7b7da86",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-02-01&end_date=2025-02-28",
+        "retrieved_at_utc": "2026-12-04T17:38:24.227179+00:00",
+        "sha256": "b4cedf12d8fb5fa87a33a2ab2bb7fff61ce0c284a6f694aa462d309047957108",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-03-01&end_date=2025-03-31",
+        "retrieved_at_utc": "2026-12-04T17:38:25.028875+00:00",
+        "sha256": "7e616ac54fd25207154407a7bba221b4a082b2c43bb422381488857ba1e829a1",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-04-01&end_date=2025-04-30",
+        "retrieved_at_utc": "2026-12-04T17:38:25.991393+00:00",
+        "sha256": "6496814d177090fe537285d04807aebf95df4c61dae8246f52e3b32c569ca5d9",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-05-01&end_date=2025-05-31",
+        "retrieved_at_utc": "2026-12-04T17:38:26.750424+00:00",
+        "sha256": "44ece367c5e7574dcdaa17db0a07ee16d4c070a397489885a6beb601c05876a7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-06-01&end_date=2025-06-30",
+        "retrieved_at_utc": "2026-12-04T17:38:27.558588+00:00",
+        "sha256": "a923a48ed2657a3dadebc3e9bd5671c842c5446cdc54f5574dcd3e5d8314fe9b",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-07-01&end_date=2025-07-31",
+        "retrieved_at_utc": "2026-12-04T17:38:28.302540+00:00",
+        "sha256": "24fb3e66fa7d1f871e4f007c1902e333779c4ffa49bfa4fd24f8f2984c3179bd",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-08-01&end_date=2025-08-31",
+        "retrieved_at_utc": "2026-12-04T17:38:29.199116+00:00",
+        "sha256": "e5d53794c68d2d77d4812d204d808304e2d68c195c9ca29a741bd9067ecd3792",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-09-01&end_date=2025-09-30",
+        "retrieved_at_utc": "2026-12-04T17:38:29.964264+00:00",
+        "sha256": "a7350b70801af8cfb11f8af2c287af2d9bf2bd23f7ff083bd6c7ad9244df9a82",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-10-01&end_date=2025-10-31",
+        "retrieved_at_utc": "2026-12-04T17:38:30.827760+00:00",
+        "sha256": "1c89582cb572ce96fd4d5aee2c23334777a39e0c8440206450b6a75d0264ac27",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-11-01&end_date=2025-11-30",
+        "retrieved_at_utc": "2026-12-04T17:38:31.581739+00:00",
+        "sha256": "d8cab8e764c399667e7ba0edae828747ccdea5e593d38e93eaee11f663f62a40",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-12-01&end_date=2025-12-31",
+        "retrieved_at_utc": "2026-12-04T17:38:32.334336+00:00",
+        "sha256": "5280e66d4060843d70ed09f1abe9094f275cd827e94e9a6ba2734ad730c89865",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.42&longitude=-75.7&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2026-01-01&end_date=2026-01-01",
+        "retrieved_at_utc": "2026-12-04T17:38:33.054317+00:00",
+        "sha256": "9ba24cd4cba4cad78dc39c151a34103f04362e89e18270aa5cd08bbc5969211f",
+        "utc_hours": 24,
+        "null_temperatures": 0
+      }
+    ],
+    "London": [
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-03-01&end_date=2021-03-31",
+        "retrieved_at_utc": "2026-12-04T17:38:33.970973+00:00",
+        "sha256": "8341da19a658c345c546f4a96e6c2bcb0524d923213ea2296bfc639af0248764",
+        "utc_hours": 744,
+        "null_temperatures": 576
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-04-01&end_date=2021-04-30",
+        "retrieved_at_utc": "2026-12-04T17:38:34.925125+00:00",
+        "sha256": "588a6a0e32cc9db38469895ed04da495ca861ccaa743c76ff65bd00c8e9d774e",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-05-01&end_date=2021-05-31",
+        "retrieved_at_utc": "2026-12-04T17:38:35.920871+00:00",
+        "sha256": "640416ef3a19be511a9d74c0077ffbaccc072d0c3dd4f9cc16a196c536f286cf",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-06-01&end_date=2021-06-30",
+        "retrieved_at_utc": "2026-12-04T17:38:36.810810+00:00",
+        "sha256": "076c1b81043dd42fb4cf5692d892e61290410a8827250c59a21fb5b5961f8238",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-07-01&end_date=2021-07-31",
+        "retrieved_at_utc": "2026-12-04T17:38:37.698575+00:00",
+        "sha256": "ed56cca87ca4e92f25bb0487538078e07ebfbd89ad5d722a284ac17edfe65067",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-08-01&end_date=2021-08-31",
+        "retrieved_at_utc": "2026-12-04T17:38:38.535843+00:00",
+        "sha256": "b6ff5e962fa09c2302921a007d436446b2c83121e6b13f2e3699b3c6f2470993",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-09-01&end_date=2021-09-30",
+        "retrieved_at_utc": "2026-12-04T17:38:39.308601+00:00",
+        "sha256": "14c72c5d0fcbfbaa429b835c0970c66f5d719326b68487a8c0c4f6852b389e09",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-10-01&end_date=2021-10-31",
+        "retrieved_at_utc": "2026-12-04T17:38:40.171578+00:00",
+        "sha256": "5872c7839ae45ee5fac7bbee88d3699823113bc1417c5fab9237ff765a7e3271",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-11-01&end_date=2021-11-30",
+        "retrieved_at_utc": "2026-12-04T17:38:40.925619+00:00",
+        "sha256": "eb778b2b487c8138d9148da2fa3e3bdce2bb645dcf4538af748aa6ea208323d0",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-12-01&end_date=2021-12-31",
+        "retrieved_at_utc": "2026-12-04T17:38:41.765827+00:00",
+        "sha256": "a52241d55ce9bb6054f639ea6ff161bcd423fdac5252c2e5491e1fdef19d112e",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-01-01&end_date=2022-01-31",
+        "retrieved_at_utc": "2026-12-04T17:38:42.516828+00:00",
+        "sha256": "6f9d5483e4ac7725e3426a991597c3bf7bc542f0660fa8a842f0c0eaa9c8bb37",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-02-01&end_date=2022-02-28",
+        "retrieved_at_utc": "2026-12-04T17:38:43.374417+00:00",
+        "sha256": "378108c20f736dec1396abe0c47e29b596c48d33e5dd6ac299f701ffbd010efc",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-03-01&end_date=2022-03-31",
+        "retrieved_at_utc": "2026-12-04T17:38:44.153883+00:00",
+        "sha256": "34d1d1c75ab893ccc6c4a941815e54a916ea3fd73d0ab30c040fb5982ee8af56",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-04-01&end_date=2022-04-30",
+        "retrieved_at_utc": "2026-12-04T17:38:45.105970+00:00",
+        "sha256": "49f1790d801ae47f33babc801ecab3be754723ebeb0fa11b108274d9a5fa0c4c",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-05-01&end_date=2022-05-31",
+        "retrieved_at_utc": "2026-12-04T17:38:45.873017+00:00",
+        "sha256": "7e2e50930df95137376cae7b64be303c56f2dad455e7e71188693f6b344d4cf4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-06-01&end_date=2022-06-30",
+        "retrieved_at_utc": "2026-12-04T17:38:46.675712+00:00",
+        "sha256": "2831cabc42bd28625b80d5a942d8e5c1682a854fb9de983606348c412fd5b79a",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-07-01&end_date=2022-07-31",
+        "retrieved_at_utc": "2026-12-04T17:38:47.454581+00:00",
+        "sha256": "cc8418d148689bca4847878e7d582ec10bcc7bd5850e63858d992203d8c3261e",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-08-01&end_date=2022-08-31",
+        "retrieved_at_utc": "2026-12-04T17:38:48.208392+00:00",
+        "sha256": "4b87bba02d0eff4a8a0d8e6990764f39a7db9f94218627431097e420029ad16b",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-09-01&end_date=2022-09-30",
+        "retrieved_at_utc": "2026-12-04T17:38:49.084616+00:00",
+        "sha256": "f663a83c9f7c0f85ea04a1e9c56667f292ff488573e874309c179b67303e8ffb",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-10-01&end_date=2022-10-31",
+        "retrieved_at_utc": "2026-12-04T17:38:49.844799+00:00",
+        "sha256": "3cf7c9f4df15280feb6115f6abf84095589ad827827a5fcd2803cd684aa651cf",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-11-01&end_date=2022-11-30",
+        "retrieved_at_utc": "2026-12-04T17:38:50.751931+00:00",
+        "sha256": "07d0bcc094ee7c5a189ac42272e1aa8f769222ed982cb5f666c5d0f1262ef799",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-12-01&end_date=2022-12-31",
+        "retrieved_at_utc": "2026-12-04T17:38:51.650926+00:00",
+        "sha256": "644eaed06be073e455948d5e005716f80de29573738d1747c3adce423b047fce",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-01-01&end_date=2023-01-31",
+        "retrieved_at_utc": "2026-12-04T17:38:52.549288+00:00",
+        "sha256": "ac86818516ce40d8531c14a4e615892d9344658a61285d04dfee1eb08a9fd7ac",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-02-01&end_date=2023-02-28",
+        "retrieved_at_utc": "2026-12-04T17:38:53.516557+00:00",
+        "sha256": "92ef2a523451bb8129dadc5fc7655e677b64c85ef129f787ed6eee5490ea794e",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-03-01&end_date=2023-03-31",
+        "retrieved_at_utc": "2026-12-04T17:38:54.539187+00:00",
+        "sha256": "c0e86bc797859923dd0eee366b7580bbe41ee042d0db6a9c8a99ff7bdeb9950c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-04-01&end_date=2023-04-30",
+        "retrieved_at_utc": "2026-12-04T17:38:55.298666+00:00",
+        "sha256": "53aa1eddb73a107a7d0ad2019381a9b97f4f642de147e002c7b14351fdca4b6f",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-05-01&end_date=2023-05-31",
+        "retrieved_at_utc": "2026-12-04T17:38:56.193345+00:00",
+        "sha256": "0f8e1e1378c63cfffa880162931cc63a1dee8d3a76c12b2e29a679e13e468f88",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-06-01&end_date=2023-06-30",
+        "retrieved_at_utc": "2026-12-04T17:38:56.954246+00:00",
+        "sha256": "5294d2e3145ad0947529bccbdb2c9d9a8ffd45357d2bc9165e8d7de6a08922f3",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-07-01&end_date=2023-07-31",
+        "retrieved_at_utc": "2026-12-04T17:38:57.897841+00:00",
+        "sha256": "6738ec62c72e9d58b3bf97a99567fe38b7114bc09ad41681896f3b4ae45ca351",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-08-01&end_date=2023-08-31",
+        "retrieved_at_utc": "2026-12-04T17:38:58.643559+00:00",
+        "sha256": "0a4820afeee82745e315bd8d0065d0356ba198bbfe08c8ee3b3522793a34d25f",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-09-01&end_date=2023-09-30",
+        "retrieved_at_utc": "2026-12-04T17:38:59.595633+00:00",
+        "sha256": "6e14583ae53b05d950fe62cc8118838fea0df67992b4a591e84ac1527a66aac2",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-10-01&end_date=2023-10-31",
+        "retrieved_at_utc": "2026-12-04T17:39:00.379569+00:00",
+        "sha256": "88115a225ab608fd80d49c6b415d7c720bd49cd3d7db6b799a88104fee806d78",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-11-01&end_date=2023-11-30",
+        "retrieved_at_utc": "2026-12-04T17:39:01.314030+00:00",
+        "sha256": "f59bd079546a36d1a36f4e1d29faa91c339977385601c37b3a7e1fb105d5472e",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-12-01&end_date=2023-12-31",
+        "retrieved_at_utc": "2026-12-04T17:39:02.071926+00:00",
+        "sha256": "df33d29ecd946a483cc305ce8535e51a952c498eaea07a11725e19b257aab171",
+        "utc_hours": 744,
+        "null_temperatures": 48
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-01-01&end_date=2024-01-31",
+        "retrieved_at_utc": "2026-12-04T17:39:03.025828+00:00",
+        "sha256": "1206fd7ca199ac9d4a217d52cbfb18c61236b1fefbb03ebc3e2c55e5c9e78e81",
+        "utc_hours": 744,
+        "null_temperatures": 468
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-02-01&end_date=2024-02-29",
+        "retrieved_at_utc": "2026-12-04T17:39:03.798222+00:00",
+        "sha256": "f22976464f1891db6880c14989b1428073733c868e7220839e97e0e82fc28f79",
+        "utc_hours": 696,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-03-01&end_date=2024-03-31",
+        "retrieved_at_utc": "2026-12-04T17:39:04.670148+00:00",
+        "sha256": "495ba25c29a86edd20d44478607e278f4a7bb7b75e607dbb30d2004545e7d2e4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-04-01&end_date=2024-04-30",
+        "retrieved_at_utc": "2026-12-04T17:39:05.413003+00:00",
+        "sha256": "f6d3d08e0f82530e41d76bbe949895af5a0c6366514eea7eb2fef2663bf8030c",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-05-01&end_date=2024-05-31",
+        "retrieved_at_utc": "2026-12-04T17:39:06.198413+00:00",
+        "sha256": "ff86bbe81d3169c291ddcbeb488331b269cfe96a089902369bd0277ea13030ff",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-06-01&end_date=2024-06-30",
+        "retrieved_at_utc": "2026-12-04T17:39:06.953100+00:00",
+        "sha256": "cc1f10db567c616a9fd3f508f0c6c2d5802f6e7d9eed05c2fe95e571363e87fb",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-07-01&end_date=2024-07-31",
+        "retrieved_at_utc": "2026-12-04T17:39:07.736860+00:00",
+        "sha256": "197d2f11ae5b0715ba767e5cafe9e101cb1b314ee3663653a1e439e4ccd196ce",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-08-01&end_date=2024-08-31",
+        "retrieved_at_utc": "2026-12-04T17:39:08.599478+00:00",
+        "sha256": "5f1d40f91b5143c982eef62bffdd49e767975d40dba33be6931d0576c729ba0c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-09-01&end_date=2024-09-30",
+        "retrieved_at_utc": "2026-12-04T17:39:09.541209+00:00",
+        "sha256": "6d9b41f463d8d2b18d8eb6241f7a6e74e004507fb541a65ffc7fe0ebbab8137b",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-10-01&end_date=2024-10-31",
+        "retrieved_at_utc": "2026-12-04T17:39:10.465161+00:00",
+        "sha256": "b576820fc23c229f9ba3db04345bfdcac1ea25e15d5a9db940223c20b1f31ad3",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-11-01&end_date=2024-11-30",
+        "retrieved_at_utc": "2026-12-04T17:39:11.822055+00:00",
+        "sha256": "cb049d09f5493c32b47804e9f615f2d948b9999ede00f958d97d027b91f41465",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-12-01&end_date=2024-12-31",
+        "retrieved_at_utc": "2026-12-04T17:39:12.628920+00:00",
+        "sha256": "bd47ad5cf77717b8c3df1fdd81ba122fc8262109938a703d93d5ba99ffc76c9b",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-01-01&end_date=2025-01-31",
+        "retrieved_at_utc": "2026-12-04T17:39:13.522523+00:00",
+        "sha256": "61ad36dc0df3a8aedae54ce84f6a910f8f531ea3fd25f157372702da7725c0e7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-02-01&end_date=2025-02-28",
+        "retrieved_at_utc": "2026-12-04T17:39:14.274148+00:00",
+        "sha256": "d0dc6a21b56dd5ec695b6e50994898d865323a9aba7d1195a589828eebcd1ca6",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-03-01&end_date=2025-03-31",
+        "retrieved_at_utc": "2026-12-04T17:39:15.122804+00:00",
+        "sha256": "6bf4768898b3a31391221d70c91a2cebc2fe44ed4da2287da8f8a95616bf0a55",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-04-01&end_date=2025-04-30",
+        "retrieved_at_utc": "2026-12-04T17:39:15.894146+00:00",
+        "sha256": "f79ddfd1e45a8459ce2d9a8523273b2770b009b76602254f7c14740d26a07603",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-05-01&end_date=2025-05-31",
+        "retrieved_at_utc": "2026-12-04T17:39:16.663563+00:00",
+        "sha256": "8a8eca3b7b39febd1fb8057b6595fd70eecfd7d9a58dd67d090536f3ff1c70a7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-06-01&end_date=2025-06-30",
+        "retrieved_at_utc": "2026-12-04T17:39:17.443718+00:00",
+        "sha256": "8a0092d577a5dd936b99cde8fb4613ab29c745cb5c1ac508ec6d6d78335ee5ed",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-07-01&end_date=2025-07-31",
+        "retrieved_at_utc": "2026-12-04T17:39:19.331693+00:00",
+        "sha256": "110bf3328b0d5875b5559844d50d39702932eac87f6d7231239b96d8c7185d25",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-08-01&end_date=2025-08-31",
+        "retrieved_at_utc": "2026-12-04T17:39:20.289132+00:00",
+        "sha256": "6cfae15bb97d79b1822fc61edb68b6937744ea33c62d2cb8cae96a6a6ed00527",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-09-01&end_date=2025-09-30",
+        "retrieved_at_utc": "2026-12-04T17:39:21.049426+00:00",
+        "sha256": "825dc825541ae809b446c7c1d40559a0c7f02c1b0fed3e26ad413671f175831a",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-10-01&end_date=2025-10-31",
+        "retrieved_at_utc": "2026-12-04T17:39:27.067474+00:00",
+        "sha256": "2d92f33a5901ff8246d94775e3a2156d98ef9189d83449c0ae7ae77249384dd2",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-11-01&end_date=2025-11-30",
+        "retrieved_at_utc": "2026-12-04T17:39:27.820478+00:00",
+        "sha256": "33ca08ea2d4bbed01ed602a066b2d0bab0e8e7e7b190098ae4a22fd7a919211d",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-12-01&end_date=2025-12-31",
+        "retrieved_at_utc": "2026-12-04T17:39:28.635132+00:00",
+        "sha256": "c88e8a48e074533cc6b6182bc03c90af553450c9a064270521204f5140a9ef8c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.98&longitude=-81.25&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2026-01-01&end_date=2026-01-01",
+        "retrieved_at_utc": "2026-12-04T17:39:29.279569+00:00",
+        "sha256": "d6c392abb0e259cb269c1c63877c8fc1a7c52684fcf601d60876d484ba252a40",
+        "utc_hours": 24,
+        "null_temperatures": 0
+      }
+    ],
+    "Sudbury": [
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-03-01&end_date=2021-03-31",
+        "retrieved_at_utc": "2026-12-05T18:37:40.067866+00:00",
+        "sha256": "ba2ed62c2d31d7398c437f6c1e326816182d885399972810295fcde74b9dc4f8",
+        "utc_hours": 744,
+        "null_temperatures": 576
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-04-01&end_date=2021-04-30",
+        "retrieved_at_utc": "2026-12-05T18:37:40.782968+00:00",
+        "sha256": "00d68f812054f77194bd9dfb4646b93f92e7366813fbcda1ceefce7270bf1469",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-05-01&end_date=2021-05-31",
+        "retrieved_at_utc": "2026-12-05T18:37:41.452421+00:00",
+        "sha256": "309377a52e0d8a6e4189c83131cec6b238eb4b5164025097a16fd1f9c7de5dd9",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-06-01&end_date=2021-06-30",
+        "retrieved_at_utc": "2026-12-05T18:37:42.232570+00:00",
+        "sha256": "132ba53b6a92bbfc8bd2818cc67040ed5153b11423820a1476f2826de51dd5b8",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-07-01&end_date=2021-07-31",
+        "retrieved_at_utc": "2026-12-05T18:37:43.008052+00:00",
+        "sha256": "6aa3937219ac83103cfb81d6f48ebd370c4d4900af494f3983c5e4410a672536",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-08-01&end_date=2021-08-31",
+        "retrieved_at_utc": "2026-12-05T18:37:43.751263+00:00",
+        "sha256": "4da8b633802afb73f94ab844fdec965eade48935fa79642123705dd95865b101",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-09-01&end_date=2021-09-30",
+        "retrieved_at_utc": "2026-12-05T18:37:44.574581+00:00",
+        "sha256": "3d83e653dddf693b2208c25bf41d8e6c71eb6a05316c6251440742b655896b4c",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-10-01&end_date=2021-10-31",
+        "retrieved_at_utc": "2026-12-05T18:37:45.315333+00:00",
+        "sha256": "a1cfcf0db0ab183cab0c18ffeb00dc7dfbe1c5196b3ad93c5cf425f5dda92ac7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-11-01&end_date=2021-11-30",
+        "retrieved_at_utc": "2026-12-05T18:37:46.054691+00:00",
+        "sha256": "581168e42831a19babff125576a2b835c6f8bcb5ac21610a66c8f399057996ac",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-12-01&end_date=2021-12-31",
+        "retrieved_at_utc": "2026-12-05T18:37:46.788233+00:00",
+        "sha256": "63da60b20cb7c37a4562d593b0d13d2c79cbc05bec0854ac22bbb0d61efb1e38",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-01-01&end_date=2022-01-31",
+        "retrieved_at_utc": "2026-12-05T18:37:47.600356+00:00",
+        "sha256": "317ba6e431c388310356cdacc012225cecee8167c3aae8894b1936bdd369dc3a",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-02-01&end_date=2022-02-28",
+        "retrieved_at_utc": "2026-12-05T18:37:48.355689+00:00",
+        "sha256": "7d23cbd768bb4701af27d822ffd7874f3dfbdd296dcab9520dc7dbd20dcb49e5",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-03-01&end_date=2022-03-31",
+        "retrieved_at_utc": "2026-12-05T18:37:49.114566+00:00",
+        "sha256": "ac776cee881d93401da5c51c252c2284339584f16535480b3138179e98b527d3",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-04-01&end_date=2022-04-30",
+        "retrieved_at_utc": "2026-12-05T18:37:49.874172+00:00",
+        "sha256": "a3737523ba2460fb9d0d5563eeb8fb41ea64d851948edd6276aff40af01e56a0",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-05-01&end_date=2022-05-31",
+        "retrieved_at_utc": "2026-12-05T18:37:50.627021+00:00",
+        "sha256": "12133167d052b5e15a98e87f9e4eba001bd9c2c74325af0cdc0c71759486686c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-06-01&end_date=2022-06-30",
+        "retrieved_at_utc": "2026-12-05T18:37:51.384069+00:00",
+        "sha256": "01645e726082ac953015582910551938f718f62ae0e0027951c6ce741a895013",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-07-01&end_date=2022-07-31",
+        "retrieved_at_utc": "2026-12-05T18:37:52.143699+00:00",
+        "sha256": "79cfa02fde0600771e13d408804c180610abf577afbac974cac24a325f567606",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-08-01&end_date=2022-08-31",
+        "retrieved_at_utc": "2026-12-05T18:37:52.928391+00:00",
+        "sha256": "f9fb03ccfcaad1c030bb0e1253cbb9011112f7f4eee19c7ddfe5769c063e2bc0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-09-01&end_date=2022-09-30",
+        "retrieved_at_utc": "2026-12-05T18:37:53.678930+00:00",
+        "sha256": "f5e0efca56d8d62bff919e1e9b57159a1c362a42fd06b279b57824942400282c",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-10-01&end_date=2022-10-31",
+        "retrieved_at_utc": "2026-12-05T18:37:54.423776+00:00",
+        "sha256": "117a98b6b4c5901d35cfa6ddbe1a2cc15b2039bc4ebcd183d099eb83792caad0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-11-01&end_date=2022-11-30",
+        "retrieved_at_utc": "2026-12-05T18:37:55.165711+00:00",
+        "sha256": "3045e48ef820ce060c50dcd8a9982f0a4ae50333f4b11821de274f8a383fe32f",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-12-01&end_date=2022-12-31",
+        "retrieved_at_utc": "2026-12-05T18:37:55.912047+00:00",
+        "sha256": "3f3faa44b451224b8ab83e0a165d4561568f8ea52a0dfcbc2e1267b54b9a7118",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-01-01&end_date=2023-01-31",
+        "retrieved_at_utc": "2026-12-05T18:37:56.670579+00:00",
+        "sha256": "85c748341d0b01a6d9203e5b3b989908982a9ef51040087f0bd969c848879161",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-02-01&end_date=2023-02-28",
+        "retrieved_at_utc": "2026-12-05T18:37:57.403102+00:00",
+        "sha256": "40081783b514e085a65b40f4b408411c73198200a79526173ee830c4ae7c78a6",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-03-01&end_date=2023-03-31",
+        "retrieved_at_utc": "2026-12-05T18:37:58.139644+00:00",
+        "sha256": "61a69bf354814b984cf715dbf308664b8a124005338406ef4901fe475ef3f386",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-04-01&end_date=2023-04-30",
+        "retrieved_at_utc": "2026-12-05T18:37:58.901093+00:00",
+        "sha256": "1843eec613228484f303c93687be73c845abddde378171b69b3c3707140d7182",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-05-01&end_date=2023-05-31",
+        "retrieved_at_utc": "2026-12-05T18:37:59.644825+00:00",
+        "sha256": "f8536316a4bca757594e8179f1735fc09018b355f6df432bc220365f7da94014",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-06-01&end_date=2023-06-30",
+        "retrieved_at_utc": "2026-12-05T18:38:00.379954+00:00",
+        "sha256": "88fda3384041a9eaf81490ec4976d32990d14f79eab5b9f42be43a1f976f9416",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-07-01&end_date=2023-07-31",
+        "retrieved_at_utc": "2026-12-05T18:38:01.143921+00:00",
+        "sha256": "840f443b057f72ec64c591dbd3763fd9b1a16374743b9199566d738ef8661075",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-08-01&end_date=2023-08-31",
+        "retrieved_at_utc": "2026-12-05T18:38:01.903843+00:00",
+        "sha256": "08e39cc0399ba5f842558062d802f74914e8d624d09a09115acb53b6b273f31a",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-09-01&end_date=2023-09-30",
+        "retrieved_at_utc": "2026-12-05T18:38:02.649351+00:00",
+        "sha256": "68d2a5660f63061aa79118129bba0f13bfea1100d36fd7454a4c159cf3f78699",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-10-01&end_date=2023-10-31",
+        "retrieved_at_utc": "2026-12-05T18:38:04.418143+00:00",
+        "sha256": "8c342921fab088c4d7bfc0b443c238f6960453a1b4daf7f154e341a667574b66",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-11-01&end_date=2023-11-30",
+        "retrieved_at_utc": "2026-12-05T18:38:05.193939+00:00",
+        "sha256": "b98b46ce5e761f2af72100658ab951c752bff1e6b42cfdddbe3f290682615132",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-12-01&end_date=2023-12-31",
+        "retrieved_at_utc": "2026-12-05T18:38:05.928722+00:00",
+        "sha256": "614cd73801d08d11239fc0ac52af9d43e62250049cd83bdafb80d2b903028de3",
+        "utc_hours": 744,
+        "null_temperatures": 48
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-01-01&end_date=2024-01-31",
+        "retrieved_at_utc": "2026-12-05T18:38:06.682088+00:00",
+        "sha256": "5135ec4d161afceb0d4c324f76c552a79adf9300e9dc9aee7524ffb4d76be7a6",
+        "utc_hours": 744,
+        "null_temperatures": 468
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-02-01&end_date=2024-02-29",
+        "retrieved_at_utc": "2026-12-05T18:38:07.439238+00:00",
+        "sha256": "d6ade01b60a3ae6ae4939c4ef649d34bf6fd4c53b439b6760225ce06139d23c0",
+        "utc_hours": 696,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-03-01&end_date=2024-03-31",
+        "retrieved_at_utc": "2026-12-05T18:38:08.176105+00:00",
+        "sha256": "69d1b9bb60cfb752a15c8592b3c45a26bac4c25e908ae1e9b2df642838c62c6c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-04-01&end_date=2024-04-30",
+        "retrieved_at_utc": "2026-12-05T18:38:08.935438+00:00",
+        "sha256": "ebf0e216dd72c443ed5d5a2ac0709bf6b25dce6ee36aca3e5827026d5961577f",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-05-01&end_date=2024-05-31",
+        "retrieved_at_utc": "2026-12-05T18:38:09.701977+00:00",
+        "sha256": "e6af2e3d20ea67b290d11ae0c6cd0b887b4ce386960731c8dd126001121bf75d",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-06-01&end_date=2024-06-30",
+        "retrieved_at_utc": "2026-12-05T18:38:10.446509+00:00",
+        "sha256": "0a849ddb2ee48a2998be111c5aab9c16f7143f60784d7dcf36ad34b4518f656f",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-07-01&end_date=2024-07-31",
+        "retrieved_at_utc": "2026-12-05T18:38:11.178664+00:00",
+        "sha256": "8aae7dcc7902a45456648ca95544d2e3432a2aeb35c6f30d52b7c49f7dfafd4e",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-08-01&end_date=2024-08-31",
+        "retrieved_at_utc": "2026-12-05T18:38:11.942531+00:00",
+        "sha256": "081af785ef1b8b6cda1c29206edaa55365f0adc1dbe88c8bae4d4dd5469984b5",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-09-01&end_date=2024-09-30",
+        "retrieved_at_utc": "2026-12-05T18:38:12.713004+00:00",
+        "sha256": "540ed39fbf112e9930a03df8afb7d98de1b4da1e1a123c7af130186b48133405",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-10-01&end_date=2024-10-31",
+        "retrieved_at_utc": "2026-12-05T18:38:13.442930+00:00",
+        "sha256": "79d681c4728321251614d7a7f4591a22d533a1d57b5b9143fd1fa18527d296db",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-11-01&end_date=2024-11-30",
+        "retrieved_at_utc": "2026-12-05T18:38:14.185357+00:00",
+        "sha256": "d7432f567c705217ef4e0cdf3db0dfdd173e6faac488f4a6a7e47f7bf5415695",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-12-01&end_date=2024-12-31",
+        "retrieved_at_utc": "2026-12-05T18:38:14.946209+00:00",
+        "sha256": "aeb647e52c72669be6413c90c6a6c426d0955ae78001c11e8beb097da45be584",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-01-01&end_date=2025-01-31",
+        "retrieved_at_utc": "2026-12-05T18:38:15.726725+00:00",
+        "sha256": "90279e075717c89dd41b18a86d95b894c78c106f4471e6b89b1c1b35e4058b6a",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-02-01&end_date=2025-02-28",
+        "retrieved_at_utc": "2026-12-05T18:38:16.500981+00:00",
+        "sha256": "2131ce879cf5fabc36b8f6667feb16965b62b0bf039fc8ea4c12ba71278632c6",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-03-01&end_date=2025-03-31",
+        "retrieved_at_utc": "2026-12-05T18:38:17.249468+00:00",
+        "sha256": "fe498ff9dad61817f8179d0711917e7df323153dcf77304c8179479de85e5d3c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-04-01&end_date=2025-04-30",
+        "retrieved_at_utc": "2026-12-05T18:38:18.007137+00:00",
+        "sha256": "6a7dfe7d17d2a41057e7a04f9b6487bbe6267849141dc9da07dfdba9d13eecf3",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-05-01&end_date=2025-05-31",
+        "retrieved_at_utc": "2026-12-05T18:38:18.771497+00:00",
+        "sha256": "c4684f965cda56d8dc4f3d21bc31fe7f4d33e35428d7cf8711bc23143e0bb5c7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-06-01&end_date=2025-06-30",
+        "retrieved_at_utc": "2026-12-05T18:38:19.519040+00:00",
+        "sha256": "fd50b380f3e25ec31a883a8a38e55ce9f9aa399533a2f6027f02a39f2a825cee",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-07-01&end_date=2025-07-31",
+        "retrieved_at_utc": "2026-12-05T18:38:20.264753+00:00",
+        "sha256": "1b64de442e96826601aeb0ee3e0724553c18c4eb386004b433ecc01066d5d1cb",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-08-01&end_date=2025-08-31",
+        "retrieved_at_utc": "2026-12-05T18:38:20.983899+00:00",
+        "sha256": "e5112e6d5c7b559d1f562ef2682e288c64fb05b1e04e0c544ac62b0f68b23b57",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-09-01&end_date=2025-09-30",
+        "retrieved_at_utc": "2026-12-05T18:38:21.719347+00:00",
+        "sha256": "a9e82820c545fbb256f0e415a163c59f8f018954b91dd55ad16e5bd99251d052",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-10-01&end_date=2025-10-31",
+        "retrieved_at_utc": "2026-12-05T18:38:22.464266+00:00",
+        "sha256": "3eef4ca8f79e0381bf00b2b5360c9e006e932506fd893b07a4d0edf1f03f8537",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-11-01&end_date=2025-11-30",
+        "retrieved_at_utc": "2026-12-05T18:38:23.200098+00:00",
+        "sha256": "76b879e00ec35789ed6ed5044936a4f45409d9b9797428cf1375ae493a7317ed",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-12-01&end_date=2025-12-31",
+        "retrieved_at_utc": "2026-12-05T18:38:23.969037+00:00",
+        "sha256": "f557e5dcb9c516e0d141f6e22550bccb123da49df0c146208065ae407bd2c011",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=46.49&longitude=-80.99&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2026-01-01&end_date=2026-01-01",
+        "retrieved_at_utc": "2026-12-05T18:38:24.577521+00:00",
+        "sha256": "58856518a94a02c8ab2bc28d0c9634e0b1466377f4c6a58aa1ea6d3d905ba996",
+        "utc_hours": 24,
+        "null_temperatures": 0
+      }
+    ],
+    "Windsor": [
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-03-01&end_date=2021-03-31",
+        "retrieved_at_utc": "2026-12-05T18:52:34.171242+00:00",
+        "sha256": "aa70d155e93476baf91579224412ae3d02877f0a1840abef6ed82a07e77fc6e2",
+        "utc_hours": 744,
+        "null_temperatures": 576
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-04-01&end_date=2021-04-30",
+        "retrieved_at_utc": "2026-12-05T18:52:34.908916+00:00",
+        "sha256": "ee332b208f61a366cc79c68403d64e2697c9fca9f177bb5a418ad65932b5b36b",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-05-01&end_date=2021-05-31",
+        "retrieved_at_utc": "2026-12-05T18:52:35.569667+00:00",
+        "sha256": "32dee1e7a1de07a240e5e1bdd03a700aea3ccd660247c90ad8b3f569c5788cf4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-06-01&end_date=2021-06-30",
+        "retrieved_at_utc": "2026-12-05T18:52:36.268039+00:00",
+        "sha256": "94e5e33752ce0b0fac1f3583320e05f0dc89d7c4479aa6be1436395d3d9e432b",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-07-01&end_date=2021-07-31",
+        "retrieved_at_utc": "2026-12-05T18:52:37.023875+00:00",
+        "sha256": "df190a32eb27b4fa4cfedeaef837a5d565ff5470111ef624f9b9ed3dfa9a3404",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-08-01&end_date=2021-08-31",
+        "retrieved_at_utc": "2026-12-05T18:52:37.778762+00:00",
+        "sha256": "bb387b36572f251926fdda75479a81b1167aaa17a3688cd9fa68315119ebbdb4",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-09-01&end_date=2021-09-30",
+        "retrieved_at_utc": "2026-12-05T18:52:38.530327+00:00",
+        "sha256": "e82b3a6fd0c33ecfe4068d72212ada4f79e931a8c12a7088a27c32ad35bbb1aa",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-10-01&end_date=2021-10-31",
+        "retrieved_at_utc": "2026-12-05T18:52:39.284288+00:00",
+        "sha256": "01c2bddef265789542d3306d2d26d8b69222ed8f43287ab089485d5f12e6f6f9",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-11-01&end_date=2021-11-30",
+        "retrieved_at_utc": "2026-12-05T18:52:40.034643+00:00",
+        "sha256": "d42eefbeedaa3a2d1dab3abe51a977457fb28bd97adbb2c067cb8b9500fda1ea",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2021-12-01&end_date=2021-12-31",
+        "retrieved_at_utc": "2026-12-05T18:52:40.786707+00:00",
+        "sha256": "aba66aa5974f5c418ccbcf50239c5e85c796537b507948c097e34d82c1a6b7ae",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-01-01&end_date=2022-01-31",
+        "retrieved_at_utc": "2026-12-05T18:52:41.607899+00:00",
+        "sha256": "68d1fe17284f7eaf5920c4fe70732f911bc5d471067eba1ca2c2deaf34fd5c0e",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-02-01&end_date=2022-02-28",
+        "retrieved_at_utc": "2026-12-05T18:52:42.359404+00:00",
+        "sha256": "1159bd92a39eb7a4bac6119d396e29557f3e4625d56a396bb938c708de0a8dcd",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-03-01&end_date=2022-03-31",
+        "retrieved_at_utc": "2026-12-05T18:52:43.110483+00:00",
+        "sha256": "122eb1b89f2c3106eb21f5b542652ddffdfa0599a8cf7344c143594a2b09837f",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-04-01&end_date=2022-04-30",
+        "retrieved_at_utc": "2026-12-05T18:52:43.894417+00:00",
+        "sha256": "782b37c619b5acffd13f817d5c69dd5aa16ca1876896568e19056796faed3216",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-05-01&end_date=2022-05-31",
+        "retrieved_at_utc": "2026-12-05T18:52:44.647189+00:00",
+        "sha256": "20578a4204ffc27d4cb764c2cb6d6a11bed54eec7c0a4491ff323b95f11ff725",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-06-01&end_date=2022-06-30",
+        "retrieved_at_utc": "2026-12-05T18:52:45.399763+00:00",
+        "sha256": "17d618e5307e7ca94f6e5f52c6f7b3bbcac0e332e2dd4384d0301ffb49c08620",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-07-01&end_date=2022-07-31",
+        "retrieved_at_utc": "2026-12-05T18:52:46.159645+00:00",
+        "sha256": "61f39404c9fa4b14e30bb46d6bf1136b41173c7bf8cd4115dcd9a6f02a69f142",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-08-01&end_date=2022-08-31",
+        "retrieved_at_utc": "2026-12-05T18:52:46.914477+00:00",
+        "sha256": "f6978e3c9c405fa480afcd6abd45874679efc587c231076617011538da9d4621",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-09-01&end_date=2022-09-30",
+        "retrieved_at_utc": "2026-12-05T18:52:47.674191+00:00",
+        "sha256": "e0da434cffa620d8916ebe7d30edd9fa78db5e214763454fc9571e373bc5fe6b",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-10-01&end_date=2022-10-31",
+        "retrieved_at_utc": "2026-12-05T18:52:48.428092+00:00",
+        "sha256": "a9ee224ee8182344a9ed839e9c56320f6507378f8cf70318eb18d49ecb2fdaac",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-11-01&end_date=2022-11-30",
+        "retrieved_at_utc": "2026-12-05T18:52:49.181231+00:00",
+        "sha256": "9112f526fde75d2d388b5f9e243df8d817399fc8d7f94b99fdd399445848f7bd",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2022-12-01&end_date=2022-12-31",
+        "retrieved_at_utc": "2026-12-05T18:52:49.971318+00:00",
+        "sha256": "ba3532ae0c75b4605bc878667a7841eb3ddb2f331bbf9e00295b1198fde5d454",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-01-01&end_date=2023-01-31",
+        "retrieved_at_utc": "2026-12-05T18:52:50.723288+00:00",
+        "sha256": "380418a68333081967971bb12b4bff2b3d28860b225b3cfc3f37c6e31d6773c0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-02-01&end_date=2023-02-28",
+        "retrieved_at_utc": "2026-12-05T18:52:51.485241+00:00",
+        "sha256": "c025bb794b3d50559c5aef86710ca2b40192af133bff7b8db4ed49971f093068",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-03-01&end_date=2023-03-31",
+        "retrieved_at_utc": "2026-12-05T18:52:52.243769+00:00",
+        "sha256": "ddbec831cc6d034899730d297c934eaeea361b05bc53dd83928d9db254db72ba",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-04-01&end_date=2023-04-30",
+        "retrieved_at_utc": "2026-12-05T18:52:53.012077+00:00",
+        "sha256": "42d45013c194b007772e8d4870df557d03259c2ca4d1846c59a817074760a623",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-05-01&end_date=2023-05-31",
+        "retrieved_at_utc": "2026-12-05T18:52:53.764831+00:00",
+        "sha256": "23855f68cf8ef098cab1bd59c17a0319d84f10ba15baea9cacd046ada45da509",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-06-01&end_date=2023-06-30",
+        "retrieved_at_utc": "2026-12-05T18:52:54.511123+00:00",
+        "sha256": "5941b1e60fb5c01f5861d0e6090c22ea7313a7705fb2398a6a812364e50530b8",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-07-01&end_date=2023-07-31",
+        "retrieved_at_utc": "2026-12-05T18:52:55.280506+00:00",
+        "sha256": "383dee71e4267f0086f15eae9924bb901130fabc51786d34b6c933fbe9f4a942",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-08-01&end_date=2023-08-31",
+        "retrieved_at_utc": "2026-12-05T18:52:56.025601+00:00",
+        "sha256": "ead65aa1572e37bc80560bb5237b4293790469b6b05f5d9d693c3350460ce7d3",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-09-01&end_date=2023-09-30",
+        "retrieved_at_utc": "2026-12-05T18:52:56.774239+00:00",
+        "sha256": "badbee894ee2c885dddf5ab2f890f8c4cd7be0742d15298386843d8e02943865",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-10-01&end_date=2023-10-31",
+        "retrieved_at_utc": "2026-12-05T18:52:57.527016+00:00",
+        "sha256": "24a08d0d977a90585fa2a91a2167d674ffcdb590d402808c8c8f9db4b77c9fd7",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-11-01&end_date=2023-11-30",
+        "retrieved_at_utc": "2026-12-05T18:52:58.275415+00:00",
+        "sha256": "116a563bd46ce241a235d40d25bc6272cacc93eb906d87c83b49a8061c00dbb0",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2023-12-01&end_date=2023-12-31",
+        "retrieved_at_utc": "2026-12-05T18:52:59.021622+00:00",
+        "sha256": "87aadb451fb7dbaab0c59760ca0721fda2bb4782a92c20b2162d7dd8673b59f8",
+        "utc_hours": 744,
+        "null_temperatures": 48
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-01-01&end_date=2024-01-31",
+        "retrieved_at_utc": "2026-12-05T18:52:59.771661+00:00",
+        "sha256": "7c322261fbbfc79a16f592c370220847064e700fb9595036520f451f46f76ce5",
+        "utc_hours": 744,
+        "null_temperatures": 468
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-02-01&end_date=2024-02-29",
+        "retrieved_at_utc": "2026-12-05T18:53:00.513996+00:00",
+        "sha256": "5185a00ad4738ed80e01bc1cc880d0fbbdd500032548c41a024218454c13be06",
+        "utc_hours": 696,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-03-01&end_date=2024-03-31",
+        "retrieved_at_utc": "2026-12-05T18:53:01.260222+00:00",
+        "sha256": "046994cb5cce534a6cb9f7f8c8af28d37fbb4c96f67fe849dd39b1011605a8d3",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-04-01&end_date=2024-04-30",
+        "retrieved_at_utc": "2026-12-05T18:53:02.017274+00:00",
+        "sha256": "d8bc92572e1082dec1434f0913d41c027c121c7f21ca55d2be9817bff928a5ce",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-05-01&end_date=2024-05-31",
+        "retrieved_at_utc": "2026-12-05T18:53:02.806910+00:00",
+        "sha256": "04a5f5221d0757ba32a0f44a6d2f4813136e8a7ac2d70403a3d45fbd40bdf539",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-06-01&end_date=2024-06-30",
+        "retrieved_at_utc": "2026-12-05T18:53:03.559597+00:00",
+        "sha256": "b3310f6641cbc2d3b70fe9354958a601367826263a06212532f446535ba1a551",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-07-01&end_date=2024-07-31",
+        "retrieved_at_utc": "2026-12-05T18:53:04.319119+00:00",
+        "sha256": "d3252ed687b0754751d0ce8a39cbcc5edd60beb905e5c969668fcd73558017f0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-08-01&end_date=2024-08-31",
+        "retrieved_at_utc": "2026-12-05T18:53:05.080883+00:00",
+        "sha256": "643c0caa6638616728ceeec3bd319c3a21c23ac2a4d8cab834aabe52283723ba",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-09-01&end_date=2024-09-30",
+        "retrieved_at_utc": "2026-12-05T18:53:05.827764+00:00",
+        "sha256": "28866e12e5fd1d665b5a5355d61caa11d20bb0ae9da3fa8a8df7d942cfe6e2b3",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-10-01&end_date=2024-10-31",
+        "retrieved_at_utc": "2026-12-05T18:53:06.581160+00:00",
+        "sha256": "b9c352c4ec4f69761d0234050e03bb9c444b3aac780f8679f4e57a3ac1386330",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-11-01&end_date=2024-11-30",
+        "retrieved_at_utc": "2026-12-05T18:53:07.333299+00:00",
+        "sha256": "8ab063ead12e8dbeabe916d652eb2864b165659339637e874211c0c802ece36e",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2024-12-01&end_date=2024-12-31",
+        "retrieved_at_utc": "2026-12-05T18:53:08.084051+00:00",
+        "sha256": "672a264a11a7b49a1d12ff8884b9059774f8ba61437e49e7840289c95dee0c7c",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-01-01&end_date=2025-01-31",
+        "retrieved_at_utc": "2026-12-05T18:53:08.821352+00:00",
+        "sha256": "864fa65b18c60e1a6c3a7997ff5b29f1a71feca44b833ec65369155302943d3f",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-02-01&end_date=2025-02-28",
+        "retrieved_at_utc": "2026-12-05T18:53:09.570679+00:00",
+        "sha256": "108a71c58f520d469e3437cc29577c655152f25d0ee7d9ea1b11680ca69ef8da",
+        "utc_hours": 672,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-03-01&end_date=2025-03-31",
+        "retrieved_at_utc": "2026-12-05T18:53:10.319938+00:00",
+        "sha256": "153955b43e6a3dfca404dbaad0f653abb368ff9bb0ea3ef1205771c6d0c90f6b",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-04-01&end_date=2025-04-30",
+        "retrieved_at_utc": "2026-12-05T18:53:11.075489+00:00",
+        "sha256": "e6cca0a95d34c5cb54cc863906170a62fe771f3b368754dbf7f77aa3612a02e5",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-05-01&end_date=2025-05-31",
+        "retrieved_at_utc": "2026-12-05T18:53:11.828057+00:00",
+        "sha256": "d590fddbc42084d1b1889bdbc66f014bb13dbfed2a56262b7dbb80385e381e15",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-06-01&end_date=2025-06-30",
+        "retrieved_at_utc": "2026-12-05T18:53:12.572873+00:00",
+        "sha256": "905ecd3f9896eea82d976dc219bd422abf4fd9c6706999a4f8d4fef688ea9017",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-07-01&end_date=2025-07-31",
+        "retrieved_at_utc": "2026-12-05T18:53:13.313322+00:00",
+        "sha256": "351aef18dc490ac6c875c3f03873724aaaee678cc1ebf0383c52f50c8fd539a0",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-08-01&end_date=2025-08-31",
+        "retrieved_at_utc": "2026-12-05T18:53:14.057144+00:00",
+        "sha256": "558e0838c7a397b4bf1b7fab17676793b548c58d01056fc3429be8ae329cb165",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-09-01&end_date=2025-09-30",
+        "retrieved_at_utc": "2026-12-05T18:53:14.805621+00:00",
+        "sha256": "6e498fdab0ffcba3cb2c64ea539c20615f7740b00b6fe57a1a881f852f86163f",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-10-01&end_date=2025-10-31",
+        "retrieved_at_utc": "2026-12-05T18:53:15.540038+00:00",
+        "sha256": "45e84ea688d9e0feb30eb7a991ce01cfc061f77055ffaf6c182da253df5ecd1d",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-11-01&end_date=2025-11-30",
+        "retrieved_at_utc": "2026-12-05T18:53:16.277927+00:00",
+        "sha256": "4ae0d57dad67ff37f33360405c101ab2fba55f859b117cc410a0c01d59d83227",
+        "utc_hours": 720,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2025-12-01&end_date=2025-12-31",
+        "retrieved_at_utc": "2026-12-05T18:53:17.033895+00:00",
+        "sha256": "4f3048caa0d0338a5955420ba6010cda63807af046f646213f34d1dffe07e3da",
+        "utc_hours": 744,
+        "null_temperatures": 0
+      },
+      {
+        "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.31&longitude=-83.04&hourly=temperature_2m_previous_day2&models=gfs_seamless&timezone=GMT&start_date=2026-01-01&end_date=2026-01-01",
+        "retrieved_at_utc": "2026-12-05T18:53:17.646768+00:00",
+        "sha256": "ff6680a1a6df8e7b7642fda164c0775b824541bae13273b3e08ea9a910132b24",
+        "utc_hours": 24,
+        "null_temperatures": 0
+      }
+    ]
+  }
+}

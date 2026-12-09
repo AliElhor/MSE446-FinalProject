@@ -1,66 +1,54 @@
-# Ontario hourly demand audit
+# Day-ahead electricity demand in Ontario
 
-The MSE 446 project starts with observed provincial electricity demand. The first milestone audits annual IESO reports. Read [the findings](docs/data_audit.md) and [the agreed forecast convention](docs/DECISIONS.md).
+At noon fixed EST, predict Ontario demand in MW for each of the next market day's 24 hours. The selected four-city neural network averaged **575 MW absolute error (3.37% MAPE)** on 8,731 eligible hours in 2025. Copying demand at the same hour one week earlier averaged **1,200 MW** on those hours. We used 2024 for model selection and 2025 as a repeatedly inspected follow-up year. [Matched metrics](results/final/metrics.csv)
 
-## Reproduce the audit
+## Reproduce the final forecast
 
-Run from the repository root. The tested interpreter is CPython 3.8.10. The dependency file pins pandas, its dependencies, and timezone data. Tests use the Python standard library.
+From the repository root, using the tested CPython 3.8.10 environment:
 
 ```sh
 python3.8 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python -m src.download_ieso {2002..2025}
-python -m src.audit_ieso data/raw/official/*/*.csv --output data/processed/official-audit.json
+python -m forecasting
 ```
 
-The year range uses Bash or Zsh brace expansion. The [official retrieval manifest](docs/official_audit_sources.json) identifies the exact snapshots used for the findings. Existing downloads can be audited offline.
+After installing dependencies, the run works offline from the included CSVs. It prepares inputs, trains a fresh model and evaluates it. Each stage can also be run independently:
 
-## Files and output
+| Command | Reads | Writes |
+|---|---|---|
+| `python -m forecasting prepare` | IESO and Open-Meteo CSV snapshots | Scheduled hours and ordered feature manifest in `data/processed/final/` |
+| `python -m forecasting train` | Prepared table and manifest | MLP and training-fitted input/target scalers in `models/final/mlp.joblib` |
+| `python -m forecasting evaluate` | Prepared table and saved model | Matched weekly benchmark, predictions and metrics in `results/final/` |
 
-- `src/download_ieso.py` saves each complete response and its provenance in `data/raw/official/<year>/`. A repeat run verifies the saved snapshot. Use `--root` with a fresh directory to retrieve a later revision.
-- `src/audit_ieso.py` reads annual CSVs, including versioned filenames. Each file gets a separate result so two revisions cannot double the apparent demand history. The JSON groups identical ordered headers across files and gives missing-hour ranges, issue locations and MW statistics. Row references are one-based CSV file line numbers, including the preamble. An absent issue category means zero recorded instances for a successfully parsed file.
-- `tests/` exercises the parser and downloader with synthetic inputs offline. Raw files and generated reports are ignored by Git.
+The default MLP uses 64 and 32 hidden units, ReLU, Adam, a batch size of 128, nine epochs and seed 446. It trains on eligible market dates from March 1, 2021 through December 30, 2023 (24,216 hours). Validation covers 2024 (8,297 hours); follow-up covers 2025 (8,731 hours). The gap before January 1 ensures the last training outcome precedes the first validation issuance. Missing inputs and outcomes remain visible in the prepared table. Metrics use common eligible timestamps for the MLP and benchmark.
 
-A missing file, unreadable CSV, ambiguous header or integrity failure produces a per-file error and a nonzero audit exit status. Data-quality flags are findings in the JSON and permit the audit to finish. For a manual download, pass its original annual filename to the auditor and retain its URL, retrieval time and checksum alongside it.
+## Choose a feature set
 
-## Build the day-ahead target table
-
-Run `python -m src.build_targets` from the repository root after downloading the audited years. The command verifies each input against the official manifest and writes `data/processed/targets.csv`. Each row contains the shared forecast issue time, IESO market date and hour ending, inclusive interval start, exclusive interval end, and observed Ontario demand in MW. Timestamp columns use UTC. A blank demand cell marks an unavailable outcome and is excluded from scoring.
-
-## Reproduce the demand and calendar experiments
-
-After building the targets and installing the pinned requirements, run:
+Set feature flags **once**, during preparation. The manifest fixes the ordered columns downstream and ties the saved model to that dataset. Use a separate run name to retain variants alongside the final run:
 
 ```sh
-python -m unittest discover -s tests -v
-python -m src.train --workers 3
+python -m forecasting prepare --run toronto --cities Toronto --weather raw --load latest same-hour week
+python -m forecasting train --run toronto
+python -m forecasting evaluate --run toronto
 ```
 
-The command fits 15 models in parallel batches of up to three. The [experiment report](results/demand_calendar/report.md) describes every feature set, split and score. The [run manifest](results/demand_calendar/experiment.json) records the target checksum, ordered feature names, parameters and coverage. Fitted scikit-learn estimators are in `models/demand_calendar/`, named by model and feature set. Pass the corresponding ordered columns from the manifest to an estimator's `predict` method.
+| Flag | Choices and meaning |
+|---|---|
+| `--cities` | Toronto Ottawa London Sudbury by default. Windsor is also available. An empty list omits weather. |
+| `--weather` | Defaults to heating and cooling degrees about 18°C, overnight minimum (00:00–06:00 inclusive), and the preceding 24-hour mean cooling degrees. Select with `heating cooling overnight preceding`; `raw` adds the target-hour forecast temperature. |
+| `--load` | Defaults to `latest` (last complete day's final hour), `week` and `month` (same-hour mean/min/max over 7 and 28 days), and `same-hour` (target hour on the last complete day). Optional `weekly-lag` adds the exact week-ago reading as a predictor. |
+| `--no-calendar` | Omit the target-hour harmonics, weekday and annual cycles, weekend and Ontario holiday flags. |
 
-The `data/processed/` directory contains `demand_calendar_features.csv.gz` (all scheduled split rows, actuals, split and candidate inputs) and `demand_calendar_predictions.csv.gz` (matched validation and test rows, actuals and one MW prediction column per model/feature set or benchmark). Use the manifest's feature lists to select model inputs. The actual-demand column is the outcome.
+Load history ends at midnight at the start of the issuance day. The annual IESO archives contain final values; historical release and revision times per row remain unverified. Each city's weather comes from archived 48-hour-lead forecasts. These are retrospective estimates using the nominal forecast lead.
 
-For exact inference replay from the exported feature CSV, load it with `pd.read_csv(path, float_precision="round_trip")`. The default CSV float parser can round a cyclic input across a learned tree threshold. All 15 saved estimators reproduced the exported predictions with round-trip parsing.
+## Data, evidence and code
 
-Run `python -m src.ablate` to reproduce the [2024 validation feature-group ablation](results/demand_calendar/validation_ablation.csv). For each estimator, “Only” fits exactly the named group, “Omit” drops it from the full feature set, and “Full” reproduces the reference configuration. Positive `mae_minus_full_mw` means higher validation error. Every row lists the exact input columns.
+- [Input data and provenance](data/README.md). All forecast timestamps are aligned in UTC. Market dates use fixed EST.
+- [Forecasting package](forecasting/). Preparation, training and evaluation have separate entry points.
+- [Experiment index](experiments/README.md). Reproduce individual comparisons or read their saved results.
+- [Data audit](docs/data_audit.md) and [decisions](docs/DECISIONS.md).
+- [Legacy acquisition utilities](legacy/). Used to retrieve and verify source snapshots.
+- Run `python -m unittest discover -s tests -v` for offline unit tests. After a default run, `python tests/verify_final.py` checks the original hourly predictions and eligible counts.
 
-Run `python -m src.compare_losses` for the [validation objective comparison](results/demand_calendar/validation_losses.csv). This uses the full load-history and calendar inputs. The 3× weight applies to training outcomes at or above the training 90th percentile. The 0.80 quantile fit estimates an upper demand forecast. Bias is prediction minus observation in MW.
-
-The [presentation log](docs/PRESENTATION_LOG.md) summarizes the evidence behind each decision and identifies planned experiments. For subsequent experiments use `CURRENT_LOAD_CALENDAR`; the original training CLI reproduces the historical 15-fit study. Run `python -m src.compare_weekdays` for the validation comparison of cyclic and categorical weekday inputs after exact weekly-lag removal.
-
-## Retrieve forecast temperatures for the weather audit
-
-Run `.venv/bin/python -m src.download_weather` from the repository root on a connection that can resolve Open-Meteo. The command requests Toronto GFS 2 m temperature at the previous-day-2 offset in monthly UTC blocks from March 2021 through December 2025, plus January 1, 2026 UTC for the final market-day boundary. It saves responses, request URLs, checksums and retrieval times in `data/raw/weather/toronto_gfs_day2/`. Reruns verify completed blocks and resume. Each block reports null temperatures; incomplete or duplicate timestamp arrays raise an error. The requested span is a coverage check. The one-day browser sample and its limitations are recorded in the [presentation log](docs/PRESENTATION_LOG.md).
-
-After downloading all blocks and running the original demand/calendar experiment, use `python -m src.train_weather` for the matched weather comparison. This verifies cached responses, joins valid UTC hours, excludes missing inputs and outcomes, and fits three from-scratch models per feature set. The separate degree terms are max(18 − T, 0) and max(T − 18, 0) in °C. Results and source provenance are in `results/weather/`, trained estimators in `models/weather/` and matched hourly predictions in `data/processed/weather_predictions.csv.gz`.
-
-Run `.venv/bin/python -m src.retry_weather` to make fresh Open-Meteo requests for both gaps plus adjacent known hours. Retries use the original Toronto coordinates, GFS model, 48-hour lead and UTC timestamps. Each retry has its own timestamped directory. The command checks overlapping values, accepts only newly populated temperatures, and probes adjacent lead offsets for diagnosis when nulls persist. If any new values match eligible study hours, it repeats the nine fits and writes `comparison.csv` with original and rerun MAE on common hours, MAE on recovered hours and MAE on the expanded set.
-
-Run `python -m src.compare_correction` after the matched weather experiment to compare its direct boosting predictions against a frozen 2018–2020 load/calendar model plus a boosting correction. Metrics and daily peak timing are in `results/correction/`.
-
-Run `python -m src.compare_cities --audit-only` on a connection that can reach Open-Meteo to download and verify Ottawa and London alongside the cached Toronto forecasts. The audit resumes completed monthly blocks. It writes timestamp-level differences to `city_hour_mismatches.csv` and eligible-hour counts by split to `coverage.csv`. Omitting the flag also runs training. Full results go to `results/regional_weather/`.
-
-With the regional predictions and weather archive in place, run `python -m src.audit_peaks` followed by `python -m src.compare_heat_history` to reproduce the 2024 validation peak audit and matched heat-history comparison in `results/summer_peaks/`. To regenerate the example chart, run `python -m src.plot_summer_peaks` with matplotlib 3.7.3 installed.
-# MSE446-FinalProject
+For a guided code walkthrough, start with the [forecasting module map](forecasting/README.md). The [results guide](results/README.md) distinguishes the final four-city predictions from earlier experiments, and the [tests guide](tests/README.md) explains how to verify a replay.

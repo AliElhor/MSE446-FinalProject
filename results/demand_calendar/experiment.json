@@ -1,0 +1,150 @@
+{
+  "target_sha256": "8ab9d8bc5a13e124eedb1cddf944cea374fa1224fafeb1a367c59a5219f2a37b",
+  "splits": {
+    "Training": {
+      "first": "2018-01-01",
+      "last": "2023-12-30",
+      "scheduled": 52560,
+      "missing_actual": 0,
+      "missing_input": 0,
+      "eligible": 52560
+    },
+    "Validation": {
+      "first": "2024-01-01",
+      "last": "2024-12-31",
+      "scheduled": 8784,
+      "missing_actual": 0,
+      "missing_input": 0,
+      "eligible": 8784
+    },
+    "Test": {
+      "first": "2025-01-01",
+      "last": "2025-12-31",
+      "scheduled": 8760,
+      "missing_actual": 1,
+      "missing_input": 28,
+      "eligible": 8731
+    }
+  },
+  "availability": "Retrospective annual load values, history through midnight before noon issuance",
+  "feature_sets": {
+    "Calendar only": [
+      "hour_sin",
+      "hour_cos",
+      "hour_sin_2",
+      "hour_cos_2",
+      "weekday_sin",
+      "weekday_cos",
+      "year_sin",
+      "year_cos",
+      "is_weekend",
+      "is_ontario_holiday"
+    ],
+    "Recent load": [
+      "hour_sin",
+      "hour_cos",
+      "hour_sin_2",
+      "hour_cos_2",
+      "last_completed_day_he24_mw"
+    ],
+    "Recent load + 7-day history": [
+      "hour_sin",
+      "hour_cos",
+      "hour_sin_2",
+      "hour_cos_2",
+      "last_completed_day_he24_mw",
+      "same_hour_7d_ago_mw",
+      "same_hour_7day_mean_mw",
+      "same_hour_7day_min_mw",
+      "same_hour_7day_max_mw"
+    ],
+    "Recent load + 7- and 28-day history": [
+      "hour_sin",
+      "hour_cos",
+      "hour_sin_2",
+      "hour_cos_2",
+      "last_completed_day_he24_mw",
+      "same_hour_7d_ago_mw",
+      "same_hour_7day_mean_mw",
+      "same_hour_7day_min_mw",
+      "same_hour_7day_max_mw",
+      "same_hour_28day_mean_mw",
+      "same_hour_28day_min_mw",
+      "same_hour_28day_max_mw"
+    ],
+    "Load history + calendar": [
+      "hour_sin",
+      "hour_cos",
+      "hour_sin_2",
+      "hour_cos_2",
+      "last_completed_day_he24_mw",
+      "same_hour_7d_ago_mw",
+      "same_hour_7day_mean_mw",
+      "same_hour_7day_min_mw",
+      "same_hour_7day_max_mw",
+      "same_hour_28day_mean_mw",
+      "same_hour_28day_min_mw",
+      "same_hour_28day_max_mw",
+      "weekday_sin",
+      "weekday_cos",
+      "year_sin",
+      "year_cos",
+      "is_weekend",
+      "is_ontario_holiday"
+    ]
+  },
+  "models": {
+    "Linear regression": {
+      "copy_X": true,
+      "fit_intercept": true,
+      "n_jobs": null,
+      "positive": false
+    },
+    "Random forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": 14,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 12,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "n_estimators": 48,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 446,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "Histogram gradient boosting": {
+      "categorical_features": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.08,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_iter": 160,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 446,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "selection_metric": "Validation MAE",
+  "selected_model": "Random forest",
+  "selected_features": "Load history + calendar",
+  "peak_threshold_mw": 18581.0,
+  "workers": 3
+}

@@ -1,0 +1,19 @@
+split,model,feature_set,hours,mae_mw,bias_mw
+Validation,Linear regression,No weather,651,1711.9988487705784,-1535.3171607263562
+Validation,Linear regression,Raw temperature,651,1674.8530909770084,-1493.835820595905
+Validation,Linear regression,Heating and cooling,651,1269.990577178154,-1026.8256932098109
+Validation,Random forest,No weather,651,1663.591085809846,-1503.502419871586
+Validation,Random forest,Raw temperature,651,1361.7828856118692,-1171.5010179466549
+Validation,Random forest,Heating and cooling,651,1372.5426270187052,-1193.7188343255502
+Validation,Histogram gradient boosting,No weather,651,1665.2036879055975,-1462.584535002076
+Validation,Histogram gradient boosting,Raw temperature,651,1262.8860692596138,-1070.0008934189616
+Validation,Histogram gradient boosting,Heating and cooling,651,1314.8371311042486,-1124.7361915032852
+Test,Linear regression,No weather,739,1844.573584327021,-1508.400088966392
+Test,Linear regression,Raw temperature,739,1781.2438738066855,-1429.2777718816951
+Test,Linear regression,Heating and cooling,739,1154.0279400713114,-747.7470052101008
+Test,Random forest,No weather,739,2141.8057091363694,-1954.2758807119421
+Test,Random forest,Raw temperature,739,1586.6589670498593,-1447.9361255564595
+Test,Random forest,Heating and cooling,739,1607.363265477114,-1482.8501869943755
+Test,Histogram gradient boosting,No weather,739,2370.7539987907203,-2222.911059613742
+Test,Histogram gradient boosting,Raw temperature,739,1529.2916777354696,-1413.2413710155247
+Test,Histogram gradient boosting,Heating and cooling,739,1554.1882640528304,-1438.5789968708132

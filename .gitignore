@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+data/raw/*
+!data/raw/official/
+data/processed/
+models/
+.env
+.env.*
+
+# Local development instructions and session settings
+.codex/
+.agents/
+docs/PROJECT_CONTEXT.md
+docs/PRESENTATION_LOG.md
+!data/raw/README.md

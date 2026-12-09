@@ -1,0 +1,12 @@
+[
+  {
+    "first": "2021-03-01",
+    "last": "2021-03-25",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "first": "2023-12-29",
+    "last": "2024-01-21",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  }
+]

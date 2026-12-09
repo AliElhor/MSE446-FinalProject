@@ -1,0 +1,4 @@
+split,scheduled,demand_eligible,Toronto,Ottawa,London,all_three,some_missing,all_missing,lost_vs_toronto
+Test,8760,8731,8731,8731,8731,8731,0,0,0
+Training,24840,24840,24240,24240,24240,24240,0,600,0
+Validation,8784,8784,8321,8321,8321,8321,0,463,0

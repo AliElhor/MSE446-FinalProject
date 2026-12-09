@@ -1,0 +1,193 @@
+split,subset,model,feature_set,hours,mae_mw,rmse_mw,mape_pct
+Validation,All hours,Previous-week persistence,Same hour seven days earlier,8784,1228.751252276867,1705.7098343646464,7.531363081836602
+Validation,All hours,Linear regression,Calendar only,8784,1299.107413547448,1689.7251610471899,7.798939885326477
+Validation,All hours,Linear regression,Recent load,8784,979.6808152909344,1296.6592096003071,6.027839725513611
+Validation,All hours,Linear regression,Recent load + 7-day history,8784,903.8525384366264,1227.5948505633457,5.558305814425384
+Validation,All hours,Linear regression,Recent load + 7- and 28-day history,8784,892.3991622378484,1208.3777702937698,5.499948633889727
+Validation,All hours,Linear regression,Load history + calendar,8784,808.9387854600799,1087.8048123637795,4.994181601060201
+Validation,All hours,Random forest,Calendar only,8784,974.5235222935721,1297.0680213053745,5.908672302051896
+Validation,All hours,Random forest,Recent load,8784,1001.6950569444843,1326.339296919871,6.149401410117774
+Validation,All hours,Random forest,Recent load + 7-day history,8784,883.0038135023908,1221.3056372789274,5.409855058053202
+Validation,All hours,Random forest,Recent load + 7- and 28-day history,8784,851.4069688063192,1177.4726306948119,5.232348124795594
+Validation,All hours,Random forest,Load history + calendar,8784,751.2963869318841,1029.9313651908785,4.5949471235693915
+Validation,All hours,Histogram gradient boosting,Calendar only,8784,965.4512889010423,1289.149037847571,5.84679926164436
+Validation,All hours,Histogram gradient boosting,Recent load,8784,993.9141100212435,1322.1752297481432,6.107747275704735
+Validation,All hours,Histogram gradient boosting,Recent load + 7-day history,8784,873.2886230839712,1210.56206748942,5.35229904151608
+Validation,All hours,Histogram gradient boosting,Recent load + 7- and 28-day history,8784,853.3749874048117,1185.6460767386845,5.238162402164455
+Validation,All hours,Histogram gradient boosting,Load history + calendar,8784,764.1601921350033,1053.719040118323,4.684487327243567
+Validation,High demand,Previous-week persistence,Same hour seven days earlier,1235,1956.2048582995951,2569.972351810195,9.690359657087665
+Validation,High demand,Linear regression,Calendar only,1235,2965.148191276638,3243.91898184508,14.711624846611135
+Validation,High demand,Linear regression,Recent load,1235,1806.3303461183013,2215.3666695970605,8.917193955851744
+Validation,High demand,Linear regression,Recent load + 7-day history,1235,1586.389935645421,2050.7953093600936,7.8103874720540425
+Validation,High demand,Linear regression,Recent load + 7- and 28-day history,1235,1512.7224995939177,1960.9622620722228,7.451798250535734
+Validation,High demand,Linear regression,Load history + calendar,1235,1345.6042213418539,1721.9020158646128,6.643636251000859
+Validation,High demand,Random forest,Calendar only,1235,1751.2170151444789,2133.254965693627,8.702133644309479
+Validation,High demand,Random forest,Recent load,1235,1810.938625889632,2198.6445677846823,8.923362946342852
+Validation,High demand,Random forest,Recent load + 7-day history,1235,1530.0532648964897,1974.0953819229342,7.532654643976186
+Validation,High demand,Random forest,Recent load + 7- and 28-day history,1235,1421.7010839354039,1833.2066971402564,7.003732988271586
+Validation,High demand,Random forest,Load history + calendar,1235,1299.1237989394663,1613.4927636680482,6.415811966755804
+Validation,High demand,Histogram gradient boosting,Calendar only,1235,1755.4268898243727,2132.508053892901,8.718639332432385
+Validation,High demand,Histogram gradient boosting,Recent load,1235,1796.0412738758973,2211.114936047877,8.840720313973847
+Validation,High demand,Histogram gradient boosting,Recent load + 7-day history,1235,1510.331481993518,1962.2586533475435,7.429959994669458
+Validation,High demand,Histogram gradient boosting,Recent load + 7- and 28-day history,1235,1454.4757201692428,1891.0032077560186,7.16358300775027
+Validation,High demand,Histogram gradient boosting,Load history + calendar,1235,1258.128870859477,1577.1424694454843,6.226922554358938
+Validation,Winter,Previous-week persistence,Same hour seven days earlier,2184,1045.8168498168498,1297.9235191406547,6.245437594765633
+Validation,Winter,Linear regression,Calendar only,2184,1372.6743751676352,1598.8723936874019,7.952987020460581
+Validation,Winter,Linear regression,Recent load,2184,765.1259682624174,944.3469826093457,4.490689864628136
+Validation,Winter,Linear regression,Recent load + 7-day history,2184,734.1183393190919,909.6714134168094,4.347881355949094
+Validation,Winter,Linear regression,Recent load + 7- and 28-day history,2184,723.6862375995058,899.0449071133345,4.271921808176113
+Validation,Winter,Linear regression,Load history + calendar,2184,672.822973538379,835.3502460436522,3.9901920678688403
+Validation,Winter,Random forest,Calendar only,2184,898.8093204787388,1094.3783903754143,5.2583129083872695
+Validation,Winter,Random forest,Recent load,2184,794.3295987013068,979.0093657681792,4.670455917683279
+Validation,Winter,Random forest,Recent load + 7-day history,2184,753.029428740128,940.2439798568466,4.444592632666119
+Validation,Winter,Random forest,Recent load + 7- and 28-day history,2184,737.6340890821347,917.4934870503532,4.345437105709786
+Validation,Winter,Random forest,Load history + calendar,2184,672.928040699714,814.1617308698383,3.987675758690616
+Validation,Winter,Histogram gradient boosting,Calendar only,2184,873.8867203906041,1082.7074656099082,5.106567874968739
+Validation,Winter,Histogram gradient boosting,Recent load,2184,779.8362422320319,966.310649990464,4.587137515322586
+Validation,Winter,Histogram gradient boosting,Recent load + 7-day history,2184,741.1525518374455,924.8609130047705,4.38364950127932
+Validation,Winter,Histogram gradient boosting,Recent load + 7- and 28-day history,2184,727.2759861743524,906.2424140767331,4.291717002565995
+Validation,Winter,Histogram gradient boosting,Load history + calendar,2184,649.3744202329622,794.6223460535834,3.8315281696470533
+Validation,Spring,Previous-week persistence,Same hour seven days earlier,2208,944.2019927536232,1270.7526965388936,6.287608121351523
+Validation,Spring,Linear regression,Calendar only,2208,986.0532727594622,1200.0101278645168,6.716525090064385
+Validation,Spring,Linear regression,Recent load,2208,911.6360078680366,1160.2503243693884,6.166272570172237
+Validation,Spring,Linear regression,Recent load + 7-day history,2208,798.2612515854792,1028.8740935685473,5.346835960029598
+Validation,Spring,Linear regression,Recent load + 7- and 28-day history,2208,776.9444464941963,1010.0167338580284,5.185662217439446
+Validation,Spring,Linear regression,Load history + calendar,2208,677.4475989653893,891.6199494017683,4.520088866252378
+Validation,Spring,Random forest,Calendar only,2208,818.3357420323456,1104.7737790460965,5.349490703402307
+Validation,Spring,Random forest,Recent load,2208,985.4761194444183,1281.5697096394606,6.614781617810922
+Validation,Spring,Random forest,Recent load + 7-day history,2208,756.0068479105747,1003.5834943631513,5.030469882166065
+Validation,Spring,Random forest,Recent load + 7- and 28-day history,2208,716.5128509243025,957.3266443894381,4.759913570943807
+Validation,Spring,Random forest,Load history + calendar,2208,609.3066394020619,831.5350654499961,4.0018622632443845
+Validation,Spring,Histogram gradient boosting,Calendar only,2208,784.7748267430574,1070.0236667256656,5.110639145276634
+Validation,Spring,Histogram gradient boosting,Recent load,2208,974.3467335562459,1264.2484839654242,6.549676944527098
+Validation,Spring,Histogram gradient boosting,Recent load + 7-day history,2208,765.9734051076978,1013.6699156812175,5.102570189608979
+Validation,Spring,Histogram gradient boosting,Recent load + 7- and 28-day history,2208,723.3869198898452,962.2295398350407,4.813574639408751
+Validation,Spring,Histogram gradient boosting,Load history + calendar,2208,643.2517936429067,872.2709125058036,4.22298002055773
+Validation,Summer,Previous-week persistence,Same hour seven days earlier,2208,2012.5326086956522,2531.868323477257,11.695795998202057
+Validation,Summer,Linear regression,Calendar only,2208,1950.075756555364,2491.987970674545,10.682868931041504
+Validation,Summer,Linear regression,Recent load,2208,1442.3935002895314,1843.1419181378044,8.256157069116398
+Validation,Summer,Linear regression,Recent load + 7-day history,2208,1369.657422164896,1782.5619010002076,7.9038438935384345
+Validation,Summer,Linear regression,Recent load + 7- and 28-day history,2208,1333.6771874148271,1738.5718764153116,7.751463240720616
+Validation,Summer,Linear regression,Load history + calendar,2208,1249.02022877972,1590.2749658065134,7.283937333375566
+Validation,Summer,Random forest,Calendar only,2208,1396.9846550128693,1785.2050300273802,8.000310523481183
+Validation,Summer,Random forest,Recent load,2208,1438.23960413827,1827.5043074807822,8.179735299663088
+Validation,Summer,Random forest,Recent load + 7-day history,2208,1354.8261228189538,1778.4882194605677,7.827021796818221
+Validation,Summer,Random forest,Recent load + 7- and 28-day history,2208,1302.3691143309707,1709.5534028531401,7.583906665992552
+Validation,Summer,Random forest,Load history + calendar,2208,1180.956082650287,1517.8466609460254,6.88849055321962
+Validation,Summer,Histogram gradient boosting,Calendar only,2208,1429.7007736928363,1792.3843576958689,8.220737654143056
+Validation,Summer,Histogram gradient boosting,Recent load,2208,1413.4091437779352,1826.616049366847,8.025728527461382
+Validation,Summer,Histogram gradient boosting,Recent load + 7-day history,2208,1322.7689282225244,1748.902532647015,7.60795764794958
+Validation,Summer,Histogram gradient boosting,Recent load + 7- and 28-day history,2208,1305.1697834551157,1722.9690867228549,7.551205279451157
+Validation,Summer,Histogram gradient boosting,Load history + calendar,2208,1210.7156753687482,1561.6310953865004,7.109530964450269
+Validation,Autumn,Previous-week persistence,Same hour seven days earlier,2184,906.9674908424909,1379.7696413816286,5.864515250874669
+Validation,Autumn,Linear regression,Calendar only,2184,883.9129068257928,1092.2215724067858,5.8235816398443525
+Validation,Autumn,Linear regression,Recent load,2184,795.2307751000639,1036.814205482491,5.172231154310625
+Validation,Autumn,Linear regression,Recent load + 7-day history,2184,709.4147495025647,975.1489887477834,4.611210749011693
+Validation,Autumn,Linear regression,Recent load + 7- and 28-day history,2184,731.7083015150258,988.5977062043726,4.7694590473504235
+Validation,Autumn,Linear regression,Load history + calendar,2184,633.0732388334807,837.2494149450512,4.162555796112065
+Validation,Autumn,Random forest,Calendar only,2184,781.0382908540923,1054.9584254045062,5.009734890268914
+Validation,Autumn,Random forest,Recent load,2184,784.1159427500562,1039.2137912890746,5.105207375673826
+Validation,Autumn,Random forest,Recent load + 7-day history,2184,664.3635650484263,948.1807245571473,4.314942716574732
+Validation,Autumn,Random forest,Recent load + 7- and 28-day history,2184,645.6385458588294,923.693488738964,4.219485442389579
+Validation,Autumn,Random forest,Load history + calendar,2184,538.8335767536208,758.4615909216888,3.4830735612182693
+Validation,Autumn,Histogram gradient boosting,Calendar only,2184,770.3266477157624,1051.86165339154,4.931254808715046
+Validation,Autumn,Histogram gradient boosting,Recent load,2184,803.669511097973,1052.6986057049073,5.242513028468541
+Validation,Autumn,Histogram gradient boosting,Recent load + 7-day history,2184,659.4995512653354,952.676426775977,4.292975643110767
+Validation,Autumn,Histogram gradient boosting,Recent load + 7- and 28-day history,2184,654.130922423721,946.2251105486964,4.275400433226078
+Validation,Autumn,Histogram gradient boosting,Load history + calendar,2184,549.7203399026313,774.3159671225342,3.5523328320058
+Test,All hours,Previous-week persistence,Same hour seven days earlier,8731,1200.1058298018554,1675.6184989507262,7.061803972048534
+Test,All hours,Linear regression,Calendar only,8731,1676.0857882333082,2210.025234162807,9.478004881214991
+Test,All hours,Linear regression,Recent load,8731,990.3697118205171,1325.914658858307,5.853934356876281
+Test,All hours,Linear regression,Recent load + 7-day history,8731,896.5961362098817,1221.0438200961942,5.312197330077413
+Test,All hours,Linear regression,Recent load + 7- and 28-day history,8731,905.4730486844109,1222.6355664092785,5.380542055150501
+Test,All hours,Linear regression,Load history + calendar,8731,830.1435184562639,1146.1504624976574,4.933802179486682
+Test,All hours,Random forest,Calendar only,8731,1395.4169686291355,1726.107489400229,8.085143416026575
+Test,All hours,Random forest,Recent load,8731,1104.442237534938,1470.291323430711,6.451784327283604
+Test,All hours,Random forest,Recent load + 7-day history,8731,910.0016727583671,1246.6144141980994,5.341216991742599
+Test,All hours,Random forest,Recent load + 7- and 28-day history,8731,928.7914750260682,1260.834052447462,5.448568399582937
+Test,All hours,Random forest,Load history + calendar,8731,864.6207173987835,1208.4519888141904,5.029519832199859
+Test,All hours,Histogram gradient boosting,Calendar only,8731,1369.051615444628,1696.6029299927245,7.927630858819093
+Test,All hours,Histogram gradient boosting,Recent load,8731,1087.6611655362055,1451.4449412974247,6.341329627561025
+Test,All hours,Histogram gradient boosting,Recent load + 7-day history,8731,912.9585941284892,1269.904015303313,5.342511589392648
+Test,All hours,Histogram gradient boosting,Recent load + 7- and 28-day history,8731,940.4116095607675,1289.6958222501873,5.487661764139858
+Test,All hours,Histogram gradient boosting,Load history + calendar,8731,848.133028034205,1203.7731321910283,4.916208828625196
+Test,High demand,Previous-week persistence,Same hour seven days earlier,1903,1682.1014188124016,2256.4905916779394,8.193148537280424
+Test,High demand,Linear regression,Calendar only,1903,3364.8429206040646,3730.2286402885725,16.35914333318236
+Test,High demand,Linear regression,Recent load,1903,1511.4015292375113,1968.5654898748146,7.276062343893621
+Test,High demand,Linear regression,Recent load + 7-day history,1903,1265.651382521058,1733.5605642664812,6.089331114392869
+Test,High demand,Linear regression,Recent load + 7- and 28-day history,1903,1251.7528657139871,1704.9363610749713,6.029476487567964
+Test,High demand,Linear regression,Load history + calendar,1903,1129.4271556482418,1562.0974606980253,5.455552822520184
+Test,High demand,Random forest,Calendar only,1903,2224.9297583031453,2554.162790906751,10.85410844856069
+Test,High demand,Random forest,Recent load,1903,1840.6798391355549,2300.2336304861474,8.839702856294236
+Test,High demand,Random forest,Recent load + 7-day history,1903,1393.6832132298287,1838.724162589798,6.694604328813651
+Test,High demand,Random forest,Recent load + 7- and 28-day history,1903,1417.9557432796826,1848.710839918668,6.793062973875531
+Test,High demand,Random forest,Load history + calendar,1903,1391.8861086021775,1821.2977085996476,6.673846813523797
+Test,High demand,Histogram gradient boosting,Calendar only,1903,2196.83398352116,2518.854314413319,10.717661994375213
+Test,High demand,Histogram gradient boosting,Recent load,1903,1839.743367639128,2289.654321505276,8.832339527587969
+Test,High demand,Histogram gradient boosting,Recent load + 7-day history,1903,1414.8259536540613,1885.2060072544286,6.806815457885403
+Test,High demand,Histogram gradient boosting,Recent load + 7- and 28-day history,1903,1505.3887292047227,1949.8671288268981,7.234308038411497
+Test,High demand,Histogram gradient boosting,Load history + calendar,1903,1388.7190831858534,1851.0720600562042,6.651929673957035
+Test,Winter,Previous-week persistence,Same hour seven days earlier,2160,974.9615740740741,1255.0736320070066,5.409386203399616
+Test,Winter,Linear regression,Calendar only,2160,2411.2080014357125,2554.76719049084,13.251558057636942
+Test,Winter,Linear regression,Recent load,2160,825.3696337972244,1000.4306724256791,4.544869678866978
+Test,Winter,Linear regression,Recent load + 7-day history,2160,735.2883882077069,907.7528389387419,4.070883943557237
+Test,Winter,Linear regression,Recent load + 7- and 28-day history,2160,731.1590582554749,901.1493777440973,4.035294484022376
+Test,Winter,Linear regression,Load history + calendar,2160,668.9266440072736,834.6791990467358,3.7106659386317324
+Test,Winter,Random forest,Calendar only,2160,1679.970957238322,1847.6792526172558,9.23028482476506
+Test,Winter,Random forest,Recent load,2160,1033.6972099413567,1247.2007021868167,5.653963218919876
+Test,Winter,Random forest,Recent load + 7-day history,2160,800.9328006213501,998.7906439987642,4.402733723228561
+Test,Winter,Random forest,Recent load + 7- and 28-day history,2160,822.4151326146325,1026.77838668625,4.495385575432419
+Test,Winter,Random forest,Load history + calendar,2160,732.9937950727472,900.0659998935976,4.001858310209653
+Test,Winter,Histogram gradient boosting,Calendar only,2160,1683.156002764603,1840.3538251027828,9.247741125224952
+Test,Winter,Histogram gradient boosting,Recent load,2160,1028.4582673313814,1237.4524029308986,5.620363035260924
+Test,Winter,Histogram gradient boosting,Recent load + 7-day history,2160,813.1207362457661,1006.5837915528169,4.455116933073853
+Test,Winter,Histogram gradient boosting,Recent load + 7- and 28-day history,2160,862.9988662272887,1071.6165430722288,4.701769694657116
+Test,Winter,Histogram gradient boosting,Load history + calendar,2160,703.120666146466,858.4158661522547,3.842723414525353
+Test,Spring,Previous-week persistence,Same hour seven days earlier,2179,845.3363928407526,1097.9005088377105,5.565062445499022
+Test,Spring,Linear regression,Calendar only,2179,970.0221907219043,1195.0252230922015,6.376425160405462
+Test,Spring,Linear regression,Recent load,2179,908.4142162361611,1166.51424972718,6.073170020606756
+Test,Spring,Linear regression,Recent load + 7-day history,2179,755.0981150563156,976.4211599707411,5.029485688020858
+Test,Spring,Linear regression,Recent load + 7- and 28-day history,2179,757.2472912000399,969.6989035173524,5.039193914379795
+Test,Spring,Linear regression,Load history + calendar,2179,661.1822525367852,852.1055570980907,4.368458147811022
+Test,Spring,Random forest,Calendar only,2179,1021.0985857342567,1232.270532944786,6.597177729136845
+Test,Spring,Random forest,Recent load,2179,974.7484358662176,1241.450382082288,6.485140362900661
+Test,Spring,Random forest,Recent load + 7-day history,2179,714.1860878840776,936.9452563172049,4.739689171369292
+Test,Spring,Random forest,Recent load + 7- and 28-day history,2179,706.1749419405705,917.5597903469759,4.67433614038962
+Test,Spring,Random forest,Load history + calendar,2179,626.9563061141134,809.1979494284235,4.10173805703558
+Test,Spring,Histogram gradient boosting,Calendar only,2179,989.1064165789492,1198.1103252584137,6.382027714189877
+Test,Spring,Histogram gradient boosting,Recent load,2179,953.3599839123674,1221.3394131850378,6.3421027613070935
+Test,Spring,Histogram gradient boosting,Recent load + 7-day history,2179,718.8967990279705,937.9560368809084,4.773908030778919
+Test,Spring,Histogram gradient boosting,Recent load + 7- and 28-day history,2179,714.4031228488061,927.1249200523173,4.725831437688683
+Test,Spring,Histogram gradient boosting,Load history + calendar,2179,631.9386322872447,817.1035247774655,4.129727290153936
+Test,Summer,Previous-week persistence,Same hour seven days earlier,2208,2171.026268115942,2695.009565469298,12.188504039136399
+Test,Summer,Linear regression,Calendar only,2208,2492.873142196693,3241.071571087789,13.024501074406109
+Test,Summer,Linear regression,Recent load,2208,1458.7188665038586,1923.1848212914438,7.9346557401823485
+Test,Summer,Linear regression,Recent load + 7-day history,2208,1424.5175549127418,1847.9153436895788,7.914172952926658
+Test,Summer,Linear regression,Recent load + 7- and 28-day history,2208,1446.7540411229131,1854.001174939601,8.108753656301827
+Test,Summer,Linear regression,Load history + calendar,2208,1377.2746493291456,1787.680994976684,7.757825713673082
+Test,Summer,Random forest,Calendar only,2208,1746.8419109898546,2269.8858592790593,9.375227305664785
+Test,Summer,Random forest,Recent load,2208,1578.7352128966997,2097.8483964814554,8.395182893090375
+Test,Summer,Random forest,Recent load + 7-day history,2208,1465.221924702224,1890.5771125092076,8.064025351964874
+Test,Summer,Random forest,Recent load + 7- and 28-day history,2208,1521.789667580712,1926.6864922933078,8.445861529287239
+Test,Summer,Random forest,Load history + calendar,2208,1495.9402178971857,1928.5436748182892,8.260066189090873
+Test,Summer,Histogram gradient boosting,Calendar only,2208,1699.8809313361385,2226.596896436711,9.13390460434471
+Test,Summer,Histogram gradient boosting,Recent load,2208,1556.0442323195596,2078.151058228499,8.248195843969723
+Test,Summer,Histogram gradient boosting,Recent load + 7-day history,2208,1464.0216766521846,1944.261346702652,8.006057690043447
+Test,Summer,Histogram gradient boosting,Recent load + 7- and 28-day history,2208,1523.9619875817543,1968.4876346596714,8.37028926208619
+Test,Summer,Histogram gradient boosting,Load history + calendar,2208,1451.4315280306691,1934.0782940869683,7.914171163916384
+Test,Autumn,Previous-week persistence,Same hour seven days earlier,2184,795.143315018315,1058.7469870995185,5.00634079370744
+Test,Autumn,Linear regression,Calendar only,2184,827.7259534846817,1012.7966535767467,5.254929677921291
+Test,Autumn,Linear regression,Recent load,2184,761.8286220163989,970.2506770635323,4.826293504720415
+Test,Autumn,Linear regression,Recent load + 7-day history,2184,663.5825974197728,861.3284551849541,4.191365557034226
+Test,Autumn,Linear regression,Recent load + 7- and 28-day history,2184,678.5287783459186,871.5078768908111,4.293381403609285
+Test,Autumn,Linear regression,Load history + calendar,2184,605.019667852345,779.2682264802994,3.8524903488018793
+Test,Autumn,Random forest,Calendar only,2184,1132.164618903691,1345.5662329460818,7.132884515173298
+Test,Autumn,Random forest,Recent load,2184,824.3017447874591,1056.7214878246132,5.242803905651153
+Test,Autumn,Random forest,Recent load + 7-day history,2184,651.9177015884947,858.2514786109941,4.116808622334622
+Test,Autumn,Random forest,Recent load + 7- and 28-day history,2184,656.591070283095,848.2807861757761,4.133506019802838
+Test,Autumn,Random forest,Load history + calendar,2184,593.664420380955,789.5637876070042,3.7054992367632495
+Test,Autumn,Histogram gradient boosting,Calendar only,2184,1103.0094827654682,1308.883598789425,6.944562473558029
+Test,Autumn,Histogram gradient boosting,Recent load,2184,806.6770645394653,1026.187309138336,5.1257813560890115
+Test,Autumn,Histogram gradient boosting,Recent load + 7-day history,2184,648.1981263347126,863.3749887620972,4.094640628600959
+Test,Autumn,Histogram gradient boosting,Recent load + 7- and 28-day history,2184,652.501711884641,859.4140578043414,4.110699143239829
+Test,Autumn,Histogram gradient boosting,Load history + calendar,2184,597.3231388482851,785.0392787201383,3.731671708873178

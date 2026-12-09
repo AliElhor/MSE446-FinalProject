@@ -1,0 +1,21 @@
+model,split,band,complete_days,mean_absolute_peak_hour_error
+Frozen base,Validation,Hot (max >= 25 C),54,0.9074074074074074
+Frozen base,Validation,Mild (max 10 to <25 C),168,1.3392857142857142
+Frozen base,Test,Hot (max >= 25 C),63,1.1587301587301588
+Frozen base,Test,Mild (max 10 to <25 C),121,1.578512396694215
+Direct | No weather,Validation,Hot (max >= 25 C),54,1.1296296296296295
+Direct | No weather,Validation,Mild (max 10 to <25 C),168,1.4642857142857142
+Direct | No weather,Test,Hot (max >= 25 C),63,1.0952380952380953
+Direct | No weather,Test,Mild (max 10 to <25 C),121,1.5537190082644627
+Frozen + correction | No weather,Validation,Hot (max >= 25 C),54,1.1481481481481481
+Frozen + correction | No weather,Validation,Mild (max 10 to <25 C),168,1.4166666666666667
+Frozen + correction | No weather,Test,Hot (max >= 25 C),63,1.2222222222222223
+Frozen + correction | No weather,Test,Mild (max 10 to <25 C),121,1.5867768595041323
+Direct | Raw temperature,Validation,Hot (max >= 25 C),54,1.3333333333333333
+Direct | Raw temperature,Validation,Mild (max 10 to <25 C),168,1.2142857142857142
+Direct | Raw temperature,Test,Hot (max >= 25 C),63,1.3015873015873016
+Direct | Raw temperature,Test,Mild (max 10 to <25 C),121,1.3801652892561984
+Frozen + correction | Raw temperature,Validation,Hot (max >= 25 C),54,1.2592592592592593
+Frozen + correction | Raw temperature,Validation,Mild (max 10 to <25 C),168,1.255952380952381
+Frozen + correction | Raw temperature,Test,Hot (max >= 25 C),63,1.2380952380952381
+Frozen + correction | Raw temperature,Test,Mild (max 10 to <25 C),121,1.256198347107438
