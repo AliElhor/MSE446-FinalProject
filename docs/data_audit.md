@@ -22,4 +22,4 @@ Annual reports contain final values and do not record each observation's publica
 
 Archived weather inputs use a nominal 48-hour lead. Their actual publication times also remain unverified. These are limitations of the historical replay, not claims of operational availability.
 
-Run `python -m unittest discover -s tests -v` for source-integrity and timing checks. See [the decision log](DECISIONS.md) for model choices and [the run guide](RUNNING.md) for reproduction.
+Run `python -m unittest discover -s tests -v` for source-integrity and timing checks. See [the run guide](RUNNING.md) for reproduction.

@@ -72,4 +72,4 @@ This is a historical replay. The annual demand files contain final values, and t
 | [experiments](experiments/README.md) | Earlier comparisons and commands to reproduce them |
 | [results](results/README.md) | Saved metrics and predictions |
 | [tests](tests/README.md) | Offline tests and the final prediction check |
-| [docs](docs/RUNNING.md) | Run guide, data audit and model decisions |
+| [docs](docs/RUNNING.md) | Run guide and data audit |

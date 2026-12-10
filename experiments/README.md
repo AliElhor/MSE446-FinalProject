@@ -110,4 +110,4 @@ python -m experiments.evaluate accuracy
 
 The daily study compares daily regression with averages of hourly forecasts. The accuracy summary compares hourly errors with the weekly benchmark. Outputs go to `results/daily/` and `results/mlp/accuracy_context.csv`.
 
-See [the decision log](../docs/DECISIONS.md) for the findings and [the results guide](../results/README.md) for the saved evidence.
+See [the results guide](../results/README.md) for the saved scores and comparisons.

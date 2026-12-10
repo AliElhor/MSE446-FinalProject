@@ -2,7 +2,7 @@
 import json
 import pandas as pd
 
-from forecasting.common import EST, ROOT, digest
+from forecasting.common import EST, ROOT
 
 
 def history_features(temps, issue):
@@ -29,12 +29,11 @@ def history_features(temps, issue):
 
 
 def read_temperatures(cities):
-    """Read the checked forecast CSV and keep missing hours."""
+    """Read the forecast CSV and source details for the requested cities."""
     folder = ROOT / "data/weather"
     path = folder / "gfs_day2.csv"
-    manifest = json.loads((folder / "sources.json").read_text())
-    if digest(path) != manifest["sha256"]:
-        raise ValueError("Weather CSV checksum mismatch")
+    source = json.loads((folder / "sources.json").read_text(encoding="utf-8"))
+    source["cities"] = {city: source["cities"][city] for city in cities}
     temps = pd.read_csv(path, index_col="target_start_utc", usecols=["target_start_utc"] + list(cities))
     temps.index = pd.to_datetime(temps.index, utc=True)
-    return temps[list(cities)], manifest["sources"]
+    return temps[list(cities)], source

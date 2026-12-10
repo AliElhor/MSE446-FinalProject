@@ -17,11 +17,11 @@ CITIES = {"Toronto": (43.65, -79.38), "Ottawa": (45.42, -75.70), "London": (42.9
 
 
 def read_weather(city="Toronto"):
-    temperatures, sources = read_temperatures([city])
-    return temperatures[city].rename("forecast_temp_c"), sources[city]
+    temperatures, source = read_temperatures([city])
+    return temperatures[city].rename("forecast_temp_c"), source
 
 
-def train_weather(weather, sources, run_name="weather"):
+def train_weather(weather, source, run_name="weather"):
     """Fit three models with three weather feature sets and save them under run_name."""
     data = pd.read_csv(ROOT / "data/processed/demand_calendar_features.csv.gz", float_precision="round_trip")
     data = data.loc[data.market_date >= "2021-03-01"].copy()
@@ -86,7 +86,7 @@ def train_weather(weather, sources, run_name="weather"):
         gaps.append([str(block.index[0]), str(block.index[-1]), len(block)])
     manifest = dict(utc_gaps_first_last_inclusive=gaps, coverage=coverage, peak_threshold_mw=peak,
                     nominal_margin_hours=[float(margin.min()),float(margin.max())], feature_sets=sets,
-                    sources=sources, temperature_range_c=[weather.min(),weather.max()])
+                    weather_source=source, temperature_range_c=[weather.min(),weather.max()])
     (output / "experiment.json").write_text(json.dumps(manifest, indent=2)+"\n")
     print(coverage, gaps)
     print(metrics[metrics.subset.eq("All hours")].pivot_table(index=["model","feature_set"],columns="split",values="mae_mw"))
@@ -163,9 +163,8 @@ def ensemble_predictions(train, valid, preds):
 
 # Compare individual cities, combined inputs and averaged forecasts.
 def compare_cities(audit_only=False):
-    frame, metadata = read_temperatures(CITIES)
+    frame, source = read_temperatures(CITIES)
     temps = {city: frame[city] for city in CITIES}
-    sources = [block for city in CITIES for block in metadata[city]]
     features, arms = regional_inputs(pd.DataFrame(temps))
     data = pd.read_csv(ROOT/"data/processed/demand_calendar_features.csv.gz",float_precision="round_trip")
     data.index = pd.to_datetime(data.target_start_utc, utc=True)
@@ -213,7 +212,7 @@ def compare_cities(audit_only=False):
     valid[["split","target_start_utc","ontario_demand_mw"]].assign(**{
         f"{m} | {a}":v for (m,a),v in preds.items()}).to_csv(ROOT/"data/processed/regional_predictions.csv.gz",index=False)
     (out/"experiment.json").write_text(json.dumps(dict(cities=CITIES,
-        weather_inputs=arms, ensemble_weights=weights, sources=sources, coverage=available.split.value_counts().to_dict(),
+        weather_inputs=arms, ensemble_weights=weights, weather_source=source, coverage=available.split.value_counts().to_dict(),
         missing_by_city=data[list(CITIES)].isna().sum().to_dict()),indent=2)+"\n")
     print(results.query("subset=='All hours'").pivot(index=["model","feature_set"],columns="split",values="mae_mw").round(1))
 

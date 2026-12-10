@@ -11,7 +11,7 @@ The earliest comparison trains from January 2018. The 2017 file supplies its 7-d
 
 The demand files contain 78,887 observations. May 1, 2025 HE1 is missing; preparation keeps that scheduled hour with a blank observation. Blank weather cells also remain missing. No values are filled in for training or scoring.
 
-The pipeline verifies the source CSVs against [the demand manifest](../docs/official_audit_sources.json) and the weather manifest. Source records include URLs, retrieval times and SHA-256 hashes. The CSV files in the ZIP match the recorded hashes. Keep their bytes unchanged, including line endings. If a checksum fails, extract a fresh copy of the ZIP into a new folder.
+The demand CSVs are checked against [the demand manifest](../docs/official_audit_sources.json), which records their sources and checksums. Keep those files unchanged, including line endings. The [weather source details](weather/sources.json) list the provider, model, variable, units, dates and city coordinates. Weather data is read directly from the CSV.
 
 `data/processed/` is generated locally and is not included in the submission archive. It contains feature tables, manifests and intermediate experiment predictions.
 

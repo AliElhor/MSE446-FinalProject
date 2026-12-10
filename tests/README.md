@@ -12,11 +12,11 @@ These use local files and temporary fixtures. They need no trained model or netw
 
 | Tests | What they check |
 |---|---|
-| `test_snapshots.py` | Exact checksums of the nine demand snapshots and weather CSV |
+| `test_snapshots.py` | Exact checksums of the nine demand snapshots |
 | `test_targets.py` | Target grid, issue times, invalid hour labels and clock changes |
 | `test_features.py` | Demand windows, holidays and exclusion of future observations |
 | `test_load_windows.py`, `test_heat_history.py` | Window order, missing values and history cutoffs |
-| `test_weather.py` | Bundled weather-table reading, city order, missing values and integrity checks |
+| `test_weather.py` | Weather CSV reading, selected cities, UTC times and missing values |
 
 ## Final prediction check
 

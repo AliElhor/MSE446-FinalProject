@@ -105,7 +105,7 @@ It only checks the default configuration, not named feature experiments. See [th
 | Missing `features.json` or `hours.csv.gz` | Run `prepare` with the same `--run` name. |
 | Missing `mlp.joblib` | Run `train` with the same `--run` name. |
 | Prepared data differs from the model | Rerun `prepare`, `train` and `evaluate` for that run, in order. |
-| Source CSV checksum mismatch | Check for edited files or changed line endings. Extract a fresh copy of the ZIP into a new folder and rerun from there. |
+| Demand CSV checksum mismatch | Check for edited files or changed line endings. Extract a fresh copy of the ZIP into a new folder and rerun from there. |
 | Final prediction check fails | Confirm the default options, pinned packages and unchanged source data. Numerical libraries can differ across platforms; inspect the mismatch before changing any tolerance. |
 | Earlier experiment reports a missing input file | Follow the prerequisites in the [experiment guide](../experiments/README.md). |
 
