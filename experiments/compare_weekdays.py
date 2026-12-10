@@ -1,7 +1,4 @@
-"""Vary the weekday encoding while holding the remaining predictors fixed. Compare
-validation MAE to see whether explicit weekday categories add information beyond the
-weekly cycle.
-"""
+"""Compare weekday encodings while keeping the other inputs fixed."""
 from concurrent.futures import ThreadPoolExecutor
 
 from experiments.train import MODELS, ROOT

@@ -1,4 +1,4 @@
-"""Score the saved fit and weekly persistence on the same evaluation timestamps."""
+"""Compare the saved model with the week-ago benchmark on the same hours."""
 import joblib
 import pandas as pd
 import numpy as np
@@ -7,7 +7,7 @@ from forecasting.common import BASELINE, ROOT, TARGET, dataset
 
 
 def score_group(sample, split, group):
-    """Use prediction minus observation so positive bias means demand was overestimated."""
+    """Calculate errors; positive bias means overprediction."""
     actual = sample[TARGET]
     for name in ("MLP", "Weekly persistence"):
         error = sample[name] - actual
@@ -33,7 +33,7 @@ def evaluate(args):
     out.mkdir(parents=True, exist_ok=True)
     scores = []
     for split in ("Validation","Test"):
-        # A missing week-ago reading disqualifies the hour for both forecasts.
+        # Score both models only where the week-ago benchmark is available.
         rows = data[data.split.eq(split)].dropna(subset=cols + [TARGET, BASELINE])
         scaled = fit["model"].predict(fit["inputs"].transform(rows[cols]))
         pred = rows[["market_date","issue_time_utc","target_start_utc",TARGET]].copy()

@@ -18,7 +18,8 @@ class AuditTests(unittest.TestCase):
         self.path = Path(temp.name) / "PUB_Demand_2024.csv"
 
     def parse(self, rows, header=HEADER):
-        self.path.write_text("\ufeff" + r"\\Created at test time,,," + "\n" + header + "\n" + "\n".join(rows))
+        self.path.write_text("\ufeff" + r"\\Created at test time,,," + "\n" + header + "\n" + "\n".join(rows),
+                             encoding="utf-8")
         return audit(self.path)
 
     def test_schema_and_values(self):

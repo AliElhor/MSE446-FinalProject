@@ -1,4 +1,4 @@
-# Tested with CPython 3.8.10
+# Original results: CPython 3.8.10. Also checked with CPython 3.11 on Windows.
 numpy==1.24.3
 pandas==2.0.3
 python-dateutil==2.8.2

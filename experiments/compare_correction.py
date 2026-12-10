@@ -1,6 +1,4 @@
-"""Fit an early load/calendar model, freeze it, then train a second model on its later
-residuals. Compare the sum against directly trained boosting on matched weather hours.
-"""
+"""Compare correcting an older model's errors with fitting a new model directly."""
 from experiments.train import MODELS, ROOT
 from experiments.train_weather import read_weather
 from forecasting.build_features import CURRENT_LOAD_CALENDAR as inputs
@@ -26,7 +24,7 @@ def main():
     assert direct.index.equals(valid.index)
     np.testing.assert_array_equal(direct.ontario_demand_mw, valid.ontario_demand_mw)
     np.testing.assert_array_equal(direct.forecast_temp_c, valid.forecast_temp_c)
-    # A positive residual is the amount to add back to a base forecast that was too low.
+    # Positive residuals raise forecasts that were too low.
     residual = train.ontario_demand_mw - base.predict(train[inputs])
     pred = {"Frozen base": base.predict(valid[inputs])}
     for label, cols in [("No weather", inputs), ("Raw temperature", inputs + ["forecast_temp_c"])]:
@@ -39,7 +37,7 @@ def main():
     for name, forecast in pred.items():
         error = forecast - valid.ontario_demand_mw
         daily = valid.assign(forecast=forecast).groupby("market_date")
-        # idxmax breaks ties at the first chronological maximum for both series.
+        # For tied peaks, idxmax picks the first hour.
         actual_hour = daily.ontario_demand_mw.idxmax()
         forecast_hour = daily.forecast.idxmax()
         hour_error = (forecast_hour-actual_hour).dt.total_seconds().abs()/3600

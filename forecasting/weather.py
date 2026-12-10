@@ -1,4 +1,4 @@
-"""City-specific forecast features at the noon fixed-EST cutoff."""
+"""Build weather features available before the noon EST cutoff."""
 import json
 import pandas as pd
 
@@ -6,15 +6,15 @@ from forecasting.common import EST, ROOT, digest
 
 
 def history_features(temps, issue):
-    """Compute overnight minima and strictly preceding cooling averages by city.
+    """Compute overnight minima and the previous 24 hours' mean cooling degrees.
 
-    Rolling windows use the UTC grid; overnight boundaries use the market clock.
+    Rolling windows use UTC hours; overnight means 00:00 through 06:00 EST.
     """
     local = temps.index.tz_convert(EST)
     dates = local.normalize()
     if not temps.index.equals(pd.date_range(temps.index[0], temps.index[-1], freq="h")):
         raise ValueError("Heat history requires an uninterrupted hourly timestamp grid")
-    # Latest contributing valid time is the later of 06:00 EST and the target hour.
+    # The overnight minimum includes forecasts through 06:00 EST.
     latest = pd.Series(local, index=temps.index).clip(lower=dates + pd.Timedelta(hours=6))
     if ((latest.reindex(issue.index) - pd.Timedelta(hours=48)) >= issue).any():
         raise ValueError("Nominal weather issue time reaches the forecast cutoff")
@@ -27,7 +27,7 @@ def history_features(temps, issue):
 
 
 def read_temperatures(cities):
-    """Read the pinned UTC forecast table, retaining explicit missing hours."""
+    """Read the checked forecast CSV and keep missing hours."""
     folder = ROOT / "data/weather"
     path = folder / "gfs_day2.csv"
     manifest = json.loads((folder / "sources.json").read_text())

@@ -1,6 +1,4 @@
-"""Compare regional forecast inputs on the same hours. The equal-temperature arm averages
-weather before fitting; the ensemble arms combine demand predictions after fitting.
-"""
+"""Compare city temperatures and combinations of city forecasts on the same hours."""
 from concurrent.futures import ThreadPoolExecutor
 import argparse
 import json
@@ -43,7 +41,7 @@ def coverage_by_split(data):
 
 
 def ensemble_predictions(train, valid, preds):
-    """Learn convex output weights on forward 2022 and 2023 predictions only."""
+    """Choose nonnegative weights summing to one using 2022 and 2023 predictions."""
     name = "Histogram gradient boosting"
     folds = []
     for year in (2022, 2023):
@@ -62,7 +60,7 @@ def ensemble_predictions(train, valid, preds):
         return grid[np.abs(errors).mean(axis=0).argmin()]
     outputs = np.column_stack([preds[name, city+" raw"] for city in CITIES])
     preds[name, "Mean city predictions"] = outputs.mean(axis=1)
-    # Each training prediction used for weighting came from a fit on earlier dates.
+    # These predictions come from models trained only on earlier dates.
     global_weights = learn(oof)
     preds[name, "Learned city prediction weights"] = outputs @ global_weights
     seasonal = np.empty(len(valid))

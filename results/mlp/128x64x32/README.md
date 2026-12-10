@@ -1,3 +1,3 @@
-# 128X64X32
+# MLP with 128, 64 and 32 hidden units
 
-Validation scores and epoch-selection diagnostics for the 128x64x32 hidden-layer configuration. See the parent folder for the smaller reference network.
+Validation scores and epoch-selection checks for the three-layer 128–64–32 network. See [the parent guide](../README.md) for the smaller reference model and reproduction commands.

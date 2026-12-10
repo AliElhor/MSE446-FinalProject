@@ -1,4 +1,4 @@
-"""Audit each annual demand snapshot independently and compare its ordered CSV header."""
+"""Check each annual demand file for schema, timestamp and value problems."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -19,7 +19,7 @@ NULL = {"", "na", "n/a", "null", "nan"}
 
 
 def timeline(year, hours):
-    """Compare unique interval starts with the source year's fixed-EST hour grid."""
+    """Find gaps and count market hours on daylight-saving transition dates."""
     current = datetime(year, 1, 1, tzinfo=EST)
     stop = current.replace(year=year + 1)
     missing_ranges, transitions = [], {}

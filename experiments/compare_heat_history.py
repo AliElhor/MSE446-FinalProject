@@ -1,6 +1,4 @@
-"""Refit the regional reference on hours with complete weather history. This keeps the
-extra missing hours near archive gaps from changing the comparison.
-"""
+"""Test weather history features using the same hours for every model."""
 import argparse
 
 from sklearn.base import clone

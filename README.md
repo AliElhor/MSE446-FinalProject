@@ -1,54 +1,72 @@
 # Day-ahead electricity demand in Ontario
 
-At noon fixed EST, predict Ontario demand in MW for each of the next market day's 24 hours. The selected four-city neural network averaged **575 MW absolute error (3.37% MAPE)** on 8,731 eligible hours in 2025. Copying demand at the same hour one week earlier averaged **1,200 MW** on those hours. We used 2024 for model selection and 2025 as a repeatedly inspected follow-up year. [Matched metrics](results/final/metrics.csv)
+This project predicts Ontario's electricity demand in MW for each hour of the next market day. Forecasts are issued at noon fixed EST, using past demand, calendar features and archived weather forecasts for Toronto, Ottawa, London and Sudbury.
 
-## Reproduce the final forecast
+The selected neural network had **575 MW mean absolute error (3.37% MAPE)** across 8,731 eligible hours in 2025. Copying demand from the same hour one week earlier gave **1,200 MW MAE** on those hours. We selected models using 2024 and repeatedly inspected 2025 during development, so 2025 is a follow-up year rather than an untouched test set. [Full results](results/final/metrics.csv)
 
-From the repository root, using the tested CPython 3.8.10 environment:
+## Run the project
+
+You need Git and Python. The original results used CPython 3.8.10; the setup below uses Python 3.11 with the same pinned packages. Run these commands in a terminal:
 
 ```sh
-python3.8 -m venv .venv
+git clone https://github.com/AliElhor/MSE446-FinalProject.git
+cd MSE446-FinalProject
+```
+
+**Windows PowerShell:**
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m forecasting
+```
+
+**macOS or Linux:**
+
+```sh
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m forecasting
 ```
 
-After installing dependencies, the run works offline from the included CSVs. It prepares inputs, trains a fresh model and evaluates it. Each stage can also be run independently:
+The command prepares the data, trains the model and prints the evaluation metrics. Once the packages are installed, it runs offline using the included CSVs. No API key, GPU or separate data download is needed. Repeating the command replaces the generated model and results for the default `final` run.
 
-| Command | Reads | Writes |
-|---|---|---|
-| `python -m forecasting prepare` | IESO and Open-Meteo CSV snapshots | Scheduled hours and ordered feature manifest in `data/processed/final/` |
-| `python -m forecasting train` | Prepared table and manifest | MLP and training-fitted input/target scalers in `models/final/mlp.joblib` |
-| `python -m forecasting evaluate` | Prepared table and saved model | Matched weekly benchmark, predictions and metrics in `results/final/` |
+Start with `results/final/metrics.csv`. The hourly forecasts are in `validation_predictions.csv.gz` and `test_predictions.csv.gz` in the same folder. See [the run guide](docs/RUNNING.md) for separate stages, expected output, custom runs and troubleshooting.
 
-The default MLP uses 64 and 32 hidden units, ReLU, Adam, a batch size of 128, nine epochs and seed 446. It trains on eligible market dates from March 1, 2021 through December 30, 2023 (24,216 hours). Validation covers 2024 (8,297 hours); follow-up covers 2025 (8,731 hours). The gap before January 1 ensures the last training outcome precedes the first validation issuance. Missing inputs and outcomes remain visible in the prepared table. Metrics use common eligible timestamps for the MLP and benchmark.
+## Check the run
 
-## Choose a feature set
-
-Set feature flags **once**, during preparation. The manifest fixes the ordered columns downstream and ties the saved model to that dataset. Use a separate run name to retain variants alongside the final run:
+With the environment activated, run:
 
 ```sh
-python -m forecasting prepare --run toronto --cities Toronto --weather raw --load latest same-hour week
-python -m forecasting train --run toronto
-python -m forecasting evaluate --run toronto
+python -m unittest discover -s tests -v
+python tests/verify_final.py
 ```
 
-| Flag | Choices and meaning |
+On Windows, use `.\.venv\Scripts\python.exe` in place of `python` if you have not activated the environment. The first command runs the offline tests. The second checks a completed default run against the saved four-city predictions. [Test details](tests/README.md)
+
+## Model and data
+
+The MLP has hidden layers of 64 and 32 units, uses ReLU and Adam, and trains for nine epochs with batch size 128 and seed 446. Both input and target scalers are fitted on training rows only.
+
+| Period | Purpose | Eligible hours |
+|---|---|---:|
+| March 1, 2021 – December 30, 2023 | Training | 24,216 |
+| 2024 | Model selection | 8,297 |
+| 2025 | Follow-up evaluation | 8,731 |
+
+All market days use fixed EST (UTC−05:00), including during daylight saving time. Load history stops at midnight at the start of the issue day. Weather inputs come from archived forecasts with a nominal 48-hour lead. Missing inputs stay missing and are excluded when fitting or scoring; models are compared on the same hours.
+
+This is a historical replay. The annual demand files contain final values, and their per-row publication and revision times are unknown. The weather archive's actual publication times have also not been verified.
+
+## Where to look
+
+| Folder | Contents |
 |---|---|
-| `--cities` | Toronto Ottawa London Sudbury by default. Windsor is also available. An empty list omits weather. |
-| `--weather` | Defaults to heating and cooling degrees about 18°C, overnight minimum (00:00–06:00 inclusive), and the preceding 24-hour mean cooling degrees. Select with `heating cooling overnight preceding`; `raw` adds the target-hour forecast temperature. |
-| `--load` | Defaults to `latest` (last complete day's final hour), `week` and `month` (same-hour mean/min/max over 7 and 28 days), and `same-hour` (target hour on the last complete day). Optional `weekly-lag` adds the exact week-ago reading as a predictor. |
-| `--no-calendar` | Omit the target-hour harmonics, weekday and annual cycles, weekend and Ontario holiday flags. |
-
-Load history ends at midnight at the start of the issuance day. The annual IESO archives contain final values; historical release and revision times per row remain unverified. Each city's weather comes from archived 48-hour-lead forecasts. These are retrospective estimates using the nominal forecast lead.
-
-## Data, evidence and code
-
-- [Input data and provenance](data/README.md). All forecast timestamps are aligned in UTC. Market dates use fixed EST.
-- [Forecasting package](forecasting/). Preparation, training and evaluation have separate entry points.
-- [Experiment index](experiments/README.md). Reproduce individual comparisons or read their saved results.
-- [Data audit](docs/data_audit.md) and [decisions](docs/DECISIONS.md).
-- [Legacy acquisition utilities](legacy/). Used to retrieve and verify source snapshots.
-- Run `python -m unittest discover -s tests -v` for offline unit tests. After a default run, `python tests/verify_final.py` checks the original hourly predictions and eligible counts.
-
-For a guided code walkthrough, start with the [forecasting module map](forecasting/README.md). The [results guide](results/README.md) distinguishes the final four-city predictions from earlier experiments, and the [tests guide](tests/README.md) explains how to verify a replay.
+| [forecasting](forecasting/README.md) | Final pipeline, feature options and code map |
+| [data](data/README.md) | Bundled inputs, units and source records |
+| [experiments](experiments/README.md) | Earlier comparisons and commands to reproduce them |
+| [results](results/README.md) | Saved metrics and predictions |
+| [tests](tests/README.md) | Offline tests and the final prediction check |
+| [legacy](legacy/README.md) | Optional data download and audit tools |
+| [docs](docs/README.md) | Run guide, data audit and model decisions |

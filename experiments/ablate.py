@@ -1,6 +1,4 @@
-"""Fit each demand/calendar feature group alone, then omit it from the full set. Compare
-both with the full fit on matching validation hours.
-"""
+"""Test each feature group on its own and with that group removed."""
 from concurrent.futures import ThreadPoolExecutor
 
 from experiments.train import MODELS, ROOT
@@ -22,7 +20,7 @@ GROUPS = {
 
 
 def feature_comparisons(full):
-    """Generate both questions: is this group useful alone, and what do we lose without it?"""
+    """Yield the full set, each group alone, and each group removed."""
     yield "Full", "All groups", full
     for group, inputs in GROUPS.items():
         yield "Only", group, inputs
@@ -32,7 +30,7 @@ def feature_comparisons(full):
 def main():
     path = ROOT / "data/processed/demand_calendar_features.csv.gz"
     data = pd.read_csv(path, float_precision="round_trip")
-    # Preserve column order for comparability with the original seeded forests.
+    # Column order affects seeded forests, so keep the original order.
     full = FEATURE_SETS["Load history + calendar"]
     assert sorted(sum(GROUPS.values(), [])) == sorted(full)
     data = data.loc[data.split.isin(["Training", "Validation"])].dropna(subset=full + ["ontario_demand_mw"])

@@ -1,6 +1,4 @@
-"""Compare ordered demand lags with the existing window summaries. Use 2024 to assess new
-windows and 2025 to follow up the previously selected same-hour lag.
-"""
+"""Test load windows on 2024 and check the selected same-hour lag on 2025."""
 import pandas as pd
 from sklearn.base import clone
 

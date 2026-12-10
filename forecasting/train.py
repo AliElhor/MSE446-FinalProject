@@ -1,4 +1,4 @@
-"""Fit the hourly MLP and both scalers using eligible training hours only."""
+"""Train the hourly MLP and fit its scalers on training data only."""
 import os
 from tempfile import NamedTemporaryFile
 import joblib
@@ -17,8 +17,8 @@ def train(args):
     target = StandardScaler().fit(rows[[TARGET]])
     x, y = inputs.transform(rows[cols]), target.transform(rows[[TARGET]]).ravel()
     model = MLPRegressor(hidden_layer_sizes=(64,32), batch_size=128, random_state=np.random.RandomState(446))
-    # One partial_fit call makes one pass and keeps Adam’s optimizer state.
-    # Nine passes was the minimum-error duration on the internal 2023 holdout.
+    # Nine epochs gave the lowest error on the internal 2023 holdout.
+    # partial_fit keeps Adam's optimizer state between epochs.
     for _ in range(9):
         model.partial_fit(x, y)
     folder = ROOT / "models" / args.run

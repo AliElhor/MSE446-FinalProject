@@ -1,4 +1,4 @@
-"""Build next-market-day hourly targets from the audited official snapshots."""
+"""Build next-day hourly targets from the checked IESO snapshots."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def build_targets(observations):
-    """Align reported Ontario demand to all 24 slots of each covered market day."""
+    """Keep all 24 hours per market day, including missing observations."""
     starts = pd.DatetimeIndex([
         start_time(day, hour) for day, hour in zip(observations["Date"], observations["Hour"])
     ])
@@ -38,7 +38,7 @@ def read_targets():
         path = ROOT / "data/raw/official" / year / f"PUB_Demand_{year}.csv"
         if sha256(path.read_bytes()).hexdigest() != source["sha256"]:
             raise ValueError(f"Re-audit changed snapshot before building targets: {path}")
-        # All pinned snapshots have three report metadata lines.
+        # The first three lines contain report metadata.
         frames.append(pd.read_csv(path, skiprows=3, usecols=["Date", "Hour", "Ontario Demand"],
                                   dtype={"Hour": str, "Ontario Demand": "Int64"}))
     return build_targets(pd.concat(frames, ignore_index=True))

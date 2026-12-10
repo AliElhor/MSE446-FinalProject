@@ -1,7 +1,4 @@
-"""Keep the load and calendar inputs fixed while changing the training objective. Score
-every fit in MW so a weighted loss or quantile objective can be compared on the
-original demand scale.
-"""
+"""Compare training losses with fixed inputs and errors measured in MW."""
 from experiments.train import MODELS, ROOT
 from forecasting.build_features import FEATURE_SETS
 

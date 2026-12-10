@@ -1,6 +1,4 @@
-"""Fit the original demand/calendar estimator grid. All feature sets use a common set of
-eligible rows so dropping an input cannot change the evaluation population.
-"""
+"""Compare demand and calendar models using the same eligible rows."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -8,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-# Parallelize independent fits, with one numerical worker per fit.
+# Fit models in parallel, but give each fit one numerical thread.
 for setting in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[setting] = "1"
 

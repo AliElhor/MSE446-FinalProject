@@ -1,4 +1,4 @@
-"""Save an annual IESO report and its provenance together, without overwriting a snapshot."""
+"""Save an annual IESO report and its source details without replacing existing files."""
 import argparse
 from datetime import datetime, timezone
 from hashlib import sha256

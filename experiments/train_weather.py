@@ -1,6 +1,4 @@
-"""Compare Toronto forecast-temperature representations on matching hours. Write
-predictions in MW so later residual and peak analyses can reuse the same fits.
-"""
+"""Compare Toronto weather features on the same hours and save predictions in MW."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 import json
@@ -19,7 +17,7 @@ def read_weather(city="Toronto"):
 
 
 def train_weather(weather, sources, run_name="weather"):
-    """Fit the fixed nine-arm weather experiment in its own output namespace."""
+    """Fit three models with three weather feature sets and save them under run_name."""
     data = pd.read_csv(ROOT / "data/processed/demand_calendar_features.csv.gz", float_precision="round_trip")
     data = data.loc[data.market_date >= "2021-03-01"].copy()
     data["valid_utc"] = pd.to_datetime(data.target_start_utc, utc=True)

@@ -1,4 +1,4 @@
-"""Materialize the selected predictors independently of model training."""
+"""Build and save the selected features before training."""
 import gzip
 import json
 import os
@@ -20,7 +20,7 @@ WEATHER = ["heating", "cooling", "overnight", "preceding", "raw"]
 
 
 def feature_table(args):
-    """Build lags on the full hourly grid before selecting split dates and columns."""
+    """Build history on the full hourly grid before selecting dates and features."""
     targets = read_targets()
     targets[TARGET] = targets[TARGET].to_numpy(dtype=float, na_value=float("nan"))
     data = build_features(targets)
@@ -52,7 +52,7 @@ def feature_table(args):
                                   "raw": city+" raw"}
         data = data.join(pd.DataFrame(features).join(history), validate="one_to_one")
 
-    # Retain the original input order used when Sudbury was added to the three-city MLP.
+    # Keep the original feature order so seeded training reproduces the saved model.
     original = [city for city in CITIES[:3] if city in weather_cols]
     for city in original:
         cols.extend(weather_cols[city][g] for g in ["heating","cooling","raw"] if g in args.weather)
@@ -81,7 +81,7 @@ def prepare(args):
     coverage["eligible"] = table.dropna(subset=cols+[TARGET]).groupby("split").size()
     with TemporaryDirectory(dir=out) as tmp:
         path = Path(tmp) / "hours.csv.gz"
-        # Deterministic gzip header so repeating the same preparation preserves its fingerprint.
+        # A fixed gzip timestamp keeps the checksum stable between identical runs.
         with gzip.GzipFile(str(path), "wb", mtime=0) as stream:
             stream.write(table.to_csv(index=False).encode())
         spec = dict(columns=cols, cities=args.cities, weather=args.weather, load=args.load,

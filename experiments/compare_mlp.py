@@ -1,7 +1,4 @@
-"""Select the epoch count on a chronological slice of 2023, then initialize a fresh
-network for the full training period. The follow-up mode replays the chosen fit and
-checks its saved 2024 predictions.
-"""
+"""Choose epochs on a 2023 holdout, then train a fresh MLP on all training rows."""
 import argparse
 import json
 
@@ -23,7 +20,7 @@ def fit_epochs(train, evaluation, columns, epochs, select=False, layers=(64, 32)
     eval_x = inputs.transform(evaluation[columns])
     model = MLPRegressor(hidden_layer_sizes=layers, batch_size=128,
                          random_state=np.random.RandomState(seed))
-    # Keep the scalers fixed while scoring successive epochs on the later holdout.
+    # Reuse the training scalers when scoring each epoch on the holdout.
     losses = []
     for epoch in range(1, epochs + 1):
         model.partial_fit(x, y)

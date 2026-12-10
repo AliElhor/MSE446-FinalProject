@@ -1,6 +1,4 @@
-"""Generate the broad candidate table used by the early ablations. These experiments use
-load history back to 2018, before the archived weather training period.
-"""
+"""Build the shared inputs for experiments that use load history back to 2018."""
 import pandas as pd
 
 from forecasting.build_targets import main as write_targets

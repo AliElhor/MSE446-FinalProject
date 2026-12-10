@@ -1,4 +1,4 @@
-"""Retry the two archive gaps and rerun the matched study if eligible temperatures return."""
+"""Retry missing forecasts and rerun the comparison if usable values return."""
 from experiments.train_weather import read_weather, train_weather
 from experiments.train import ROOT
 from legacy.download_weather import ENDPOINT, fetch, VARIABLE
@@ -14,7 +14,7 @@ import pandas as pd
 
 
 def fill_missing(original, fresh):
-    # Request one observed day beside each gap as a control for coordinates and alignment.
+    # Check overlapping values before filling gaps from the new response.
     previous = original.loc[fresh.index]
     overlap = previous.notna() & fresh.notna()
     if not overlap.any():
@@ -25,7 +25,7 @@ def fill_missing(original, fresh):
 
 
 def probe_leads(first, last, folder, missing_index):
-    """Measure other lead offsets on the same missing hours, for diagnosis only."""
+    """Check other forecast leads for the missing hours without using them as inputs."""
     variables = [f"temperature_2m_previous_day{i}" for i in (1, 2, 3)]
     url = ENDPOINT + "?" + urlencode(dict(latitude=43.65, longitude=-79.38, models="gfs_seamless",
         hourly=",".join(variables), timezone="GMT", start_date=str(first), end_date=str(last)))

@@ -1,4 +1,4 @@
-"""Package five verified monthly weather archives into one offline input table."""
+"""Combine monthly weather forecasts for five cities into one CSV."""
 from datetime import date, timedelta
 from calendar import monthrange
 from hashlib import sha256

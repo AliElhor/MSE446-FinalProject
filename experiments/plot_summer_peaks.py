@@ -1,6 +1,4 @@
-"""Plot observed and predicted demand from the saved summer audit examples. The audit
-selects the dates before plotting so the charts follow the stated percentile rule.
-"""
+"""Plot the example days selected by the summer peak audit."""
 import csv
 from pathlib import Path
 

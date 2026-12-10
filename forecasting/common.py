@@ -1,4 +1,4 @@
-"""Shared paths, fixed market time and dataset integrity checks."""
+"""Shared paths, time conventions and data checks."""
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path

@@ -1,6 +1,4 @@
-"""Compare the timing and magnitude of daily peaks on complete summer days. The hottest-
-day subset uses forecast temperatures, and ties in peak demand take the first hour.
-"""
+"""Compare summer peak sizes and times on complete days."""
 from datetime import timedelta, timezone
 
 from experiments.compare_cities import CITIES
@@ -63,7 +61,7 @@ def main():
     examples = []
     for q in (.5, .9):
         distance = (regional.mae - regional.mae.quantile(q)).abs()
-        # Select earlier date when distances tie to floating-point precision.
+        # Pick the earlier date if the rounded distances tie.
         row = regional.loc[distance.round(8).idxmin()]
         day = data.loc[str(row.date), [observed]+MODELS].copy()
         day["market_hour_ending"] = day.index.hour + 1

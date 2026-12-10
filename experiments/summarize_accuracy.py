@@ -1,6 +1,4 @@
-"""Align the saved three-city predictions and weekly benchmark by target timestamp. Report
-error relative to demand, including the fraction of hours within five percent.
-"""
+"""Compare three-city forecasts and the week-ago benchmark by target timestamp."""
 from experiments.train import ROOT
 from experiments.audit_peaks import EST
 import pandas as pd

@@ -1,7 +1,4 @@
-"""Add one city at a time on common eligible hours. Sudbury repeats the original seed;
-Windsor repeats the paired comparison across three seeds to check sensitivity to
-initialization.
-"""
+"""Test adding Sudbury with one seed, or Windsor with three paired seeds."""
 import argparse
 from types import SimpleNamespace
 
@@ -19,7 +16,7 @@ def main():
     data, five_or_four = feature_table(SimpleNamespace(cities=cities, weather=WEATHER[:4],
         calendar=True, load=["latest","week","month","same-hour"]))
     previous = [c for c in five_or_four if not c.startswith(args.city+" ")]
-    # Drop incomplete rows once so both city configurations see identical dates.
+    # Use the same complete rows for both city configurations.
     matched = data.dropna(subset=five_or_four + [TARGET])
     train = matched[matched.split.eq("Training")]
     splits = ["Validation","Test"] if args.city == "Sudbury" else ["Validation"]

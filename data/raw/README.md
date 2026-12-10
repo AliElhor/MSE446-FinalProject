@@ -1,3 +1,3 @@
 # Source archives
 
-official/ contains the pinned annual IESO inputs. A local weather/ directory may also exist after downloading Open-Meteo JSON; the submitted pipeline reads the consolidated CSV in [weather](../weather/README.md).
+`official/` contains the annual IESO inputs. Downloaded Open-Meteo JSON is cached in a local `weather/` folder. The final pipeline reads the combined CSV in [data/weather](../weather/README.md), so it does not need the JSON cache.

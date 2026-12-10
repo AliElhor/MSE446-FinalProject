@@ -1,6 +1,4 @@
-"""Reduce complete fixed-EST market days to one training row each. Compare direct daily
-regression with aggregation of the saved three-city hourly predictions.
-"""
+"""Compare daily regression with averages of the three-city hourly forecasts."""
 from experiments.train import ROOT
 from experiments.compare_load_windows import load_window_data
 from experiments.compare_cities import CITIES
@@ -30,7 +28,7 @@ def main():
     cols = list(daily)
     daily["mean_mw"] = grouped[target].mean()
     daily["energy_mwh"] = grouped[target].sum()
-    # One market day always contains 24 one-hour intervals, even across civil DST.
+    # Fixed EST gives every market day 24 hours, including clock-change days.
     np.testing.assert_allclose(daily.energy_mwh, 24*daily.mean_mw)
     daily["split"] = grouped.split.first()
     train = daily[daily.split.eq("Training")]

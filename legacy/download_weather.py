@@ -1,4 +1,4 @@
-"""Download monthly Toronto GFS 48-hour-lead temperature snapshots in UTC."""
+"""Download monthly Toronto GFS day-2 temperature forecasts in UTC."""
 from calendar import monthrange
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256

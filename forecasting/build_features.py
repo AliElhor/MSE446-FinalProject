@@ -1,4 +1,4 @@
-"""Build cutoff-safe demand history and calendar predictors on fixed-EST market dates."""
+"""Build demand history and calendar features using fixed EST."""
 from datetime import date, timedelta
 
 import numpy as np
@@ -21,7 +21,7 @@ FEATURE_SETS = {
 }
 
 
-# New experiments use these inputs. FEATURE_SETS reproduces the original comparison.
+# Later experiments omit the exact weekly lag; FEATURE_SETS keeps the original sets.
 CURRENT_LOAD_CALENDAR = HOUR_FEATURES + RECENT + WEEK[1:] + MONTH + CALENDAR
 
 def holiday_dates(year):
@@ -43,11 +43,11 @@ def build_features(targets):
     if not (issue == start.normalize() - 12 * HOUR).all():
         raise ValueError("Unexpected issue time for the target market day")
     load = pd.Series(t.ontario_demand_mw.to_numpy(), index=start)
-    # At noon D, use history ending at 00:00 D. The final interval starts one hour earlier.
+    # At noon on day D, demand history stops at midnight at the start of D.
     history_end = issue.normalize()
     t[RECENT[0]] = load.reindex(history_end - HOUR).to_numpy()
     t[WEEK[0]] = load.reindex(start - pd.Timedelta(days=7)).to_numpy()
-    # By target hour, look up trailing daily summaries as of D-1 (two days before target).
+    # Same-hour windows end two days before the target, on the last complete day.
     last_same_hour = start - pd.Timedelta(days=2)
     for days, names in [(7, WEEK[1:]), (28, MONTH)]:
         summaries = load.groupby(start.hour).rolling(days, min_periods=days).agg(["mean", "min", "max"])
