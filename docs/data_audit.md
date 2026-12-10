@@ -2,7 +2,7 @@
 
 The submission includes nine annual IESO snapshots for 2017–2025. Each has a matching retrieval record and checksum in [official_audit_sources.json](official_audit_sources.json). Together they contain 78,887 distinct observations: every scheduled hour except May 1, 2025 HE1.
 
-The original audit covered 2002–2025. Its acquisition tools and older snapshots remain on `codex/clear-comments-and-run-docs`. The submission keeps the data needed by the earliest retained training period, which starts in January 2018, plus a year of lag history.
+The original audit covered 2002–2025. This package includes the data needed by the earliest training period, which starts in January 2018, plus 2017 for lag history.
 
 ## Source format
 

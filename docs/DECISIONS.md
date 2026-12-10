@@ -52,4 +52,4 @@ Keep the 64–32 network based on 2024 all-hour MAE. The larger three-layer netw
 
 ## Final workflow
 
-Prepare the selected features once from the included IESO and weather CSVs. Save their order and checksum so training and evaluation use the same inputs. The default is the four-city hourly MLP with nine epochs and chronological splits. Comparisons are grouped in `experiments/`. Download utilities and earlier source snapshots remain on `codex/clear-comments-and-run-docs`. [Run instructions](RUNNING.md)
+The pipeline prepares features from the included IESO and weather CSVs and saves their order and checksum so training and evaluation use the same inputs. The default is the four-city hourly MLP with nine epochs and chronological splits. The ZIP includes all required input data and the comparisons in `experiments/`. [Run instructions](RUNNING.md)

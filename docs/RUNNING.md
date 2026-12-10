@@ -6,7 +6,7 @@ Follow the [README setup commands](../README.md#run-the-project) to open the sub
 
 The default pipeline, unit tests and final prediction check also pass on Windows with CPython 3.11.3 and the pinned requirements.
 
-All commands below run from the repository root, the folder containing `requirements.txt` and `forecasting/`.
+All commands below run from the extracted project folder, the folder containing `requirements.txt` and `forecasting/`.
 
 On Windows you can activate the environment with:
 
@@ -99,14 +99,14 @@ It only checks the default configuration, not named feature experiments. See [th
 
 | Problem | What to check |
 |---|---|
-| `No module named forecasting` | Run from the repository root with `python -m forecasting`. |
+| `No module named forecasting` | Run from the extracted project folder with `python -m forecasting`. |
 | Missing `numpy`, `pandas` or `sklearn` | Use the virtual environment's Python and install `requirements.txt` with that same interpreter. |
 | Package installation fails on a newer Python | Create the environment with Python 3.11 and reinstall the pinned requirements. |
 | Missing `features.json` or `hours.csv.gz` | Run `prepare` with the same `--run` name. |
 | Missing `mlp.joblib` | Run `train` with the same `--run` name. |
 | Prepared data differs from the model | Rerun `prepare`, `train` and `evaluate` for that run, in order. |
-| Source CSV checksum mismatch | Check for edited files or changed line endings. `.gitattributes` preserves the exact source bytes in checkouts and archives. Use a fresh clone of this revision to rule out local changes. |
+| Source CSV checksum mismatch | Check for edited files or changed line endings. Extract a fresh copy of the ZIP into a new folder and rerun from there. |
 | Final prediction check fails | Confirm the default options, pinned packages and unchanged source data. Numerical libraries can differ across platforms; inspect the mismatch before changing any tolerance. |
 | Earlier experiment reports a missing input file | Follow the prerequisites in the [experiment guide](../experiments/README.md). |
 
-The submission needs no network access after installation. Download utilities and the original development layout are preserved on `codex/clear-comments-and-run-docs`.
+The ZIP includes all required demand and weather data. The project runs offline after package installation.

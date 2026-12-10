@@ -1,10 +1,10 @@
 # Model and feature comparisons
 
-The submission groups the original studies into six modules. The final model still runs with `python -m forecasting`; these experiments explain how it was chosen.
+These six modules contain the model and feature comparisons used to choose the final model. They are optional; `python -m forecasting` runs the final pipeline on its own.
 
-Run commands from the repository root in the [project environment](../docs/RUNNING.md). Each module accepts `--help`. The studies use bundled data and replace files in their named result folders. Demand/calendar comparisons train on 2018–2023; weather comparisons start in March 2021. Both use 2024 for selection and the previously inspected 2025 for follow-up.
+Run commands from the extracted project folder in the [project environment](../docs/RUNNING.md). Each module accepts `--help`. The studies use bundled data and replace files in their named result folders. Demand/calendar comparisons train on 2018–2023; weather comparisons start in March 2021. Both use 2024 for selection and the previously inspected 2025 for follow-up.
 
-The saved tables are the original study results. Replaying the unchanged development code on Windows with Python 3.11.3 reproduced the submission code's boosted-tree scores, but some differ from those saved tables. For example, the full demand/calendar model gave 765.339 MW validation MAE here versus the saved 764.160 MW. The prepared inputs were identical. This difference predates the consolidation; the final MLP still matches all 17,028 saved validation and follow-up predictions within 0.000001 MW.
+The saved tables record the original study results. Rerunning older boosted-tree studies on Windows with Python 3.11.3 can give different scores: the full demand/calendar model gave 765.339 MW validation MAE compared with the saved 764.160 MW. The final MLP matches all 17,028 saved validation and follow-up predictions within 0.000001 MW in that environment.
 
 ## 1. Demand and calendar inputs
 

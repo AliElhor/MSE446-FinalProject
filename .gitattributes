@@ -1,6 +1,10 @@
 *.py text eol=lf
 *.md text eol=lf
 
-# Preserve audited source bytes in both Git checkouts and downloaded archives.
+# Preserve the original CSV bytes, including line endings.
 data/raw/official/**/*.csv -text whitespace=cr-at-eol
 data/weather/gfs_day2.csv -text
+
+# These files are not needed in the submission ZIP.
+.gitattributes export-ignore
+.gitignore export-ignore

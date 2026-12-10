@@ -6,11 +6,7 @@ The selected neural network had **575 MW mean absolute error (3.37% MAPE)** acro
 
 ## Run the project
 
-Extract the submission archive or check out the `submission` branch. You need Python. The original results used CPython 3.8.10; the setup below uses Python 3.11 with the same pinned packages. Run these commands in a terminal:
-
-```sh
-cd MSE446-FinalProject
-```
+Extract the ZIP, then open a terminal in the extracted `MSE446-FinalProject` folder. This folder contains `requirements.txt` and `forecasting/`. Install Python 3.11 before starting, then run the commands for your operating system below. Package installation needs an internet connection.
 
 **Windows PowerShell:**
 
@@ -35,14 +31,23 @@ Start with `results/final/metrics.csv`. The hourly forecasts are in `validation_
 
 ## Check the run
 
-With the environment activated, run:
+After the forecasting command finishes, check the run from the same terminal.
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe tests/verify_final.py
+```
+
+**macOS or Linux, with the environment still activated:**
 
 ```sh
 python -m unittest discover -s tests -v
 python tests/verify_final.py
 ```
 
-On Windows, use `.\.venv\Scripts\python.exe` in place of `python` if you have not activated the environment. The first command runs the offline tests. The second checks a completed default run against the saved four-city predictions. [Test details](tests/README.md)
+The first command runs the offline tests. The second checks the completed run against the saved four-city predictions. It should report that 8,297 validation and 8,731 test predictions match. [Test details](tests/README.md)
 
 ## Model and data
 
@@ -68,16 +73,3 @@ This is a historical replay. The annual demand files contain final values, and t
 | [results](results/README.md) | Saved metrics and predictions |
 | [tests](tests/README.md) | Offline tests and the final prediction check |
 | [docs](docs/RUNNING.md) | Run guide, data audit and model decisions |
-
-
-## Submission branch
-
-The submission keeps the final pipeline, six comparison modules, required input data, saved results and reproducibility tests. The full development version, including acquisition tools and older data, is preserved on `codex/clear-comments-and-run-docs`.
-
-In a Git checkout, the full version is also preserved at commit `73729cb`. To return to its branch after committing any new work:
-
-```sh
-git switch codex/clear-comments-and-run-docs
-```
-
-Use `git switch submission` to return here. A ZIP submission contains only the tracked project files, so no virtual environment, trained model or intermediate data is needed from the author's machine.

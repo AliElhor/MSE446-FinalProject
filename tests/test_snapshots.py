@@ -17,4 +17,4 @@ class SnapshotTests(unittest.TestCase):
         for name, expected in snapshots:
             with self.subTest(file=name):
                 actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                self.assertEqual(actual, expected, "Snapshot bytes changed; check Git line endings.")
+                self.assertEqual(actual, expected, "Snapshot bytes changed; extract a fresh copy of the ZIP.")

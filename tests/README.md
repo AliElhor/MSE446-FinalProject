@@ -1,6 +1,6 @@
 # Checking the submission
 
-Run from the repository root in the [project environment](../docs/RUNNING.md). On Windows without activation, replace `python` with `.\.venv\Scripts\python.exe`.
+Run from the extracted project folder in the [project environment](../docs/RUNNING.md). On Windows without activation, replace `python` with `.\.venv\Scripts\python.exe`.
 
 ## Unit tests
 
