@@ -46,6 +46,7 @@ GROUPS = {
 }
 
 
+# Prepare the demand and calendar inputs for the comparisons.
 def prepare_history():
     write_targets()
     folder = ROOT / "data/processed"
@@ -59,6 +60,7 @@ def model_filename(model, features):
     return (model + "__" + features).lower().replace(" + ", "_plus_").replace(" ", "_") + ".joblib"
 
 
+# Fit one model, save it and return its predictions.
 def fit_run(task):
     from sklearn.base import clone
     model_name, feature_set, train, evaluation = task
@@ -70,6 +72,7 @@ def fit_run(task):
     return model_name, feature_set, model.predict(evaluation[columns])
 
 
+# Score each model by season and demand level.
 def score(evaluation, predictions, peak):
     actual = evaluation.ontario_demand_mw
     season = ((pd.to_datetime(evaluation.market_date).dt.month % 12) // 3)
@@ -88,9 +91,12 @@ def score(evaluation, predictions, peak):
     return pd.DataFrame(rows)
 
 
+# Run the initial model comparison and save the results.
 def train_models(workers=3):
     target_path = ROOT / "data/processed/targets.csv"
     data = pd.read_csv(ROOT / "data/processed/demand_calendar_features.csv.gz", float_precision="round_trip")
+
+    # Use the same complete rows for every model and feature set.
     columns = sorted(set().union(*FEATURE_SETS.values()))
     eligible = data[columns + ["ontario_demand_mw"]].notna().all(axis=1)
     coverage = {}
@@ -106,6 +112,8 @@ def train_models(workers=3):
     predictions = {("Previous-week persistence", "Same hour seven days earlier"):
                    evaluation.same_hour_7d_ago_mw.to_numpy()}
     (ROOT / "models/demand_calendar").mkdir(parents=True, exist_ok=True)
+
+    # Fit each combination and collect its predictions.
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for model, features, pred in pool.map(fit_run, tasks):
             predictions[model, features] = pred
@@ -115,6 +123,8 @@ def train_models(workers=3):
     output = ROOT / "results/demand_calendar"
     output.mkdir(parents=True, exist_ok=True)
     metrics.to_csv(output / "metrics.csv", index=False)
+
+    # Pick the best model using validation MAE.
     selected = metrics[metrics.subset.eq("All hours") & metrics.split.eq("Validation") &
                        metrics.model.isin(MODELS)].nsmallest(1, "mae_mw").iloc[0]
     manifest = dict(target_sha256=sha256(target_path.read_bytes()).hexdigest(), splits=coverage,
@@ -123,6 +133,8 @@ def train_models(workers=3):
                     selection_metric="Validation MAE", selected_model=selected.model,
                     selected_features=selected.feature_set, peak_threshold_mw=peak, workers=workers)
     (output / "experiment.json").write_text(json.dumps(manifest, indent=2)+"\n")
+
+    # Keep hourly predictions for the later comparisons.
     processed = ROOT / "data/processed"
     predictions_table = evaluation[["split", "issue_time_utc", "market_date", "hour_ending",
                                     "target_start_utc", "ontario_demand_mw"]].copy()
@@ -139,6 +151,7 @@ def feature_comparisons(full):
         yield "Omit", group, [column for column in full if column not in inputs]
 
 
+# Check how each feature group affects validation error.
 def compare_groups():
     path = ROOT / "data/processed/demand_calendar_features.csv.gz"
     data = pd.read_csv(path, float_precision="round_trip")
@@ -161,11 +174,14 @@ def compare_groups():
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = pd.DataFrame(pool.map(fit, ((m, c) for m in MODELS for c in configs)))
+
+    # Compare each result with the model using all feature groups.
     full_mae = results.loc[results.design.eq("Full")].set_index("model").validation_mae_mw
     results["mae_minus_full_mw"] = results.validation_mae_mw - results.model.map(full_mae)
     results.to_csv(ROOT / "results/demand_calendar/validation_ablation.csv", index=False)
 
 
+# Compare different ways of representing weekdays.
 def compare_weekdays():
     data = pd.read_csv(ROOT / "data/processed/demand_calendar_features.csv.gz", float_precision="round_trip")
     data = data.loc[data.split.isin(["Training", "Validation"])].dropna(
@@ -178,6 +194,8 @@ def compare_weekdays():
         data[column] = weekday.eq(number)
         indicators.append(column)
     neutral = [c for c in CURRENT_LOAD_CALENDAR if c not in ("weekday_sin", "weekday_cos", "is_weekend")]
+
+    # Keep the other inputs fixed while changing the weekday encoding.
     configurations = {
         "Cyclic with weekend": CURRENT_LOAD_CALENDAR,
         "Cyclic alone": [c for c in CURRENT_LOAD_CALENDAR if c != "is_weekend"],
@@ -200,6 +218,7 @@ def compare_weekdays():
     pd.DataFrame(rows).to_csv(ROOT / "results/demand_calendar/validation_weekdays.csv", index=False)
 
 
+# Compare training losses, including their effect on peak demand.
 def compare_losses():
     df = pd.read_csv(ROOT / "data/processed/demand_calendar_features.csv.gz", float_precision="round_trip")
     cols = FEATURE_SETS["Load history + calendar"]

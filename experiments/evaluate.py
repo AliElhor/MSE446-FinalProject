@@ -12,6 +12,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
+# Compare daily forecasts with averages of hourly predictions.
 def compare_daily():
     data, _, selected, _ = load_window_data()
     target = "ontario_demand_mw"
@@ -19,6 +20,8 @@ def compare_daily():
     rows = data.dropna(subset=features + [target] + list(CITIES))
     if not rows.index.is_unique:
         raise ValueError("Repeated target hour")
+
+    # Build the daily dataset from complete days.
     grouped = rows.groupby("market_date")
     complete = grouped.size().loc[lambda counts: counts.eq(24)].index
     if grouped.issue_time_utc.nunique().ne(1).any():
@@ -35,6 +38,8 @@ def compare_daily():
     daily["split"] = grouped.split.first()
     train = daily[daily.split.eq("Training")]
     evaluation = daily[daily.split.isin(["Validation", "Test"])].copy()
+
+    # Fit separate daily forecasts for average demand and total energy.
     for label in ("mean_mw", "energy_mwh"):
         fit = make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(train[cols], train[label])
         evaluation["direct_"+label] = fit.predict(evaluation[cols])
@@ -42,6 +47,8 @@ def compare_daily():
     path = ROOT / "results/daily"
     path.mkdir(exist_ok=True)
     scores = []
+
+    # Compare daily forecasts with the hourly MLP and weekly baseline.
     for split, sample in evaluation.groupby("split"):
         hourly = pd.read_csv(ROOT / f"results/mlp/{split.lower()}_predictions.csv.gz")
         hourly.index = pd.to_datetime(hourly.target_start_utc, utc=True)
@@ -67,6 +74,7 @@ def compare_daily():
     print(results.round(2).to_string(index=False))
 
 
+# Summarize typical errors and compare against the weekly baseline.
 def summarize_accuracy():
     out = ROOT / "results/mlp"
     benchmark = pd.read_csv(ROOT / "data/processed/demand_calendar_predictions.csv.gz",

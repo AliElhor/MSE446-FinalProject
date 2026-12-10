@@ -5,6 +5,7 @@ import re
 from forecasting.prepare import CITIES, LOAD, WEATHER, prepare
 
 
+# Read the options and run the requested pipeline stages.
 def main():
     parser = argparse.ArgumentParser(description="Ontario next-day hourly demand forecasting")
     parser.add_argument("step", nargs="?", default="run", choices=["run","prepare","train","evaluate"])

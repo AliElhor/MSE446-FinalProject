@@ -12,6 +12,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
 
 
+# Train the network and optionally track error after each epoch.
 def fit_epochs(train, evaluation, columns, epochs, select=False, layers=(64, 32), trace=None, seed=446):
     inputs = StandardScaler().fit(train[columns])
     outcome = StandardScaler().fit(train[[TARGET]])
@@ -37,6 +38,7 @@ def fit_epochs(train, evaluation, columns, epochs, select=False, layers=(64, 32)
     return prediction, losses
 
 
+# Choose the training duration and compare the MLP with boosting.
 def compare_mlp(architecture="64x32", follow_up=False, epoch_audit=False):
     layers = tuple(map(int, architecture.split("x")))
     out = ROOT / "results/mlp"
@@ -47,6 +49,8 @@ def compare_mlp(architecture="64x32", follow_up=False, epoch_audit=False):
     train = matched[matched.split.eq("Training")]
     valid = matched[matched.split.eq("Validation")]
     split = "Validation"
+
+    # Reuse the selected settings when checking the follow-up year.
     if follow_up:
         record = json.loads((out / "training.json").read_text())
         if columns != record["features"] or len(train) != record["final_training_hours"]:
@@ -63,6 +67,7 @@ def compare_mlp(architecture="64x32", follow_up=False, epoch_audit=False):
         valid = evaluation[evaluation.split.eq(split)]
         mlp = fitted.loc[valid.index]
     else:
+        # Use part of 2023 to choose the number of training epochs.
         inner = train[train.market_date.lt("2023-06-30")]
         stopping = train[train.market_date.ge("2023-07-01")]
         if epoch_audit:
@@ -76,6 +81,8 @@ def compare_mlp(architecture="64x32", follow_up=False, epoch_audit=False):
         _, losses = fit_epochs(inner, stopping, columns, 150, select=True, layers=layers)
         epochs = int(np.argmin(losses)) + 1
         mlp, _ = fit_epochs(train, valid, columns, epochs, layers=layers)
+
+    # Compare both models on the same saved target hours.
     reference = pd.read_csv(ROOT / f"results/load_windows/{split.lower()}_predictions.csv.gz")
     reference.index = pd.to_datetime(reference.target_start_utc, utc=True)
     pd.testing.assert_series_equal(reference.actual_mw, valid[TARGET], check_names=False)
@@ -83,6 +90,8 @@ def compare_mlp(architecture="64x32", follow_up=False, epoch_audit=False):
     out.mkdir(exist_ok=True, parents=True)
     predictions.assign(actual_mw=valid[TARGET]).to_csv(out / f"{split.lower()}_predictions.csv.gz")
     rows = []
+
+    # Score hourly errors and daily peaks for all hours and summer.
     for group, mask in {"All hours": valid.split.eq(split),
                         "Summer": valid.market_date.str.slice(5, 7).isin(["06","07","08"])}.items():
         actual = valid.loc[mask, TARGET]
@@ -104,6 +113,7 @@ def compare_mlp(architecture="64x32", follow_up=False, epoch_audit=False):
     print(scores.round(1).to_string(index=False))
 
 
+# Check whether adding another weather city improves the MLP.
 def compare_geography(city):
     cities = CITIES[:CITIES.index(city)+1]
     data, five_or_four = feature_table(SimpleNamespace(cities=cities, weather=WEATHER[:4],

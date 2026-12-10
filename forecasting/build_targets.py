@@ -19,6 +19,8 @@ def build_targets(observations):
     demand = pd.Series(observations["Ontario Demand"].to_numpy(), index=starts)
     if starts.empty or starts.has_duplicates:
         raise ValueError("Expected a nonempty set of unique market intervals")
+
+    # Fill missing hours so each market day has 24 rows.
     slots = pd.date_range(starts.min().normalize(), starts.max().normalize() + 23 * HOUR, freq="h", tz=EST)
     midnight = slots.normalize()
     return pd.DataFrame({
@@ -31,6 +33,7 @@ def build_targets(observations):
     })
 
 
+# Load and check the included demand files.
 def read_targets():
     manifest = json.loads((ROOT / "docs/official_audit_sources.json").read_text())
     frames = []
@@ -44,6 +47,7 @@ def read_targets():
     return build_targets(pd.concat(frames, ignore_index=True))
 
 
+# Save the hourly targets for the comparison scripts.
 def main():
     targets = read_targets()
     output = ROOT / "data/processed/targets.csv"

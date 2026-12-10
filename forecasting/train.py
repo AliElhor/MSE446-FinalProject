@@ -9,10 +9,13 @@ from sklearn.preprocessing import StandardScaler
 from forecasting.common import ROOT, TARGET, dataset
 
 
+# Train the final model and save it with its scalers.
 def train(args):
     table, spec = dataset(args.run)
     cols = spec["columns"]
     rows = table.loc[table.split.eq("Training")].dropna(subset=cols+[TARGET])
+
+    # Fit both scalers using the training rows.
     inputs = StandardScaler().fit(rows[cols])
     target = StandardScaler().fit(rows[[TARGET]])
     x, y = inputs.transform(rows[cols]), target.transform(rows[[TARGET]]).ravel()
@@ -21,6 +24,8 @@ def train(args):
     # partial_fit keeps Adam's optimizer state between epochs.
     for _ in range(9):
         model.partial_fit(x, y)
+
+    # Save everything needed to make predictions later.
     folder = ROOT / "models" / args.run
     folder.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=folder, delete=False) as tmp:

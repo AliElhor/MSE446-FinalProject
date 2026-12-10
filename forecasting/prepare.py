@@ -31,12 +31,16 @@ def feature_table(args):
     load = data[TARGET]
     data = data.loc[data.split.notna()].copy()
     issue = pd.to_datetime(data.issue_time_utc, utc=True)
+
+    # Select the requested demand and calendar inputs.
     cols = HOUR_FEATURES.copy() if args.calendar else []
     for group in LOAD:
         if group in args.load:
             cols.extend(LOAD[group])
     if args.calendar:
         cols.extend(CALENDAR)
+
+    # Add weather inputs for the selected cities.
     weather_cols = {}
     if args.cities and args.weather:
         temps, _ = read_temperatures(args.cities)
@@ -71,12 +75,15 @@ def feature_table(args):
     return data, cols
 
 
+# Save the selected inputs and a record of the run settings.
 def prepare(args):
     data, cols = feature_table(args)
     out = ROOT / "data/processed" / args.run
     out.mkdir(parents=True, exist_ok=True)
     meta = ["split","market_date","issue_time_utc","target_start_utc","hour_ending",TARGET,BASELINE]
     table = data[list(dict.fromkeys(meta+cols))]
+
+    # Count how many scheduled hours have complete inputs.
     coverage = table.groupby("split").size().to_frame("scheduled")
     coverage["eligible"] = table.dropna(subset=cols+[TARGET]).groupby("split").size()
     with TemporaryDirectory(dir=out) as tmp:

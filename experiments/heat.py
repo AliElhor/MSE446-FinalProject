@@ -17,11 +17,14 @@ def temperatures():
     return read_temperatures(CITIES)[0]
 
 
+# Check summer peak errors and pick example days to plot.
 def audit_peaks():
     temps = temperatures().mean(axis=1, skipna=False).tz_convert(EST)
     days = temps.resample("D")
     means = days.mean().where(days.count().eq(24))
     summer = means.loc["2024-06-01":"2024-08-31"]
+
+    # Use average forecast temperature to identify the hottest days.
     threshold = summer.quantile(.9)
     data = pd.read_csv(ROOT / "data/processed/regional_predictions.csv.gz")
     data = data[data.split.eq("Validation")].copy()
@@ -46,6 +49,8 @@ def audit_peaks():
     daily = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)
     daily.to_csv(OUT / "daily.csv", index=False)
+
+    # Summarize all summer days, hot days and consecutive hot days.
     summary = []
     for label, group in [("All summer", daily), ("Hottest", daily[daily.hot]),
                          ("Sustained heat", daily[daily.sustained])]:
@@ -59,6 +64,8 @@ def audit_peaks():
     report = pd.DataFrame(summary)
     report.to_csv(OUT / "summary.csv", index=False)
     print(report.round(2).to_string(index=False), "\nHot threshold °C", threshold)
+
+    # Pick a typical-error day and a higher-error day for the plots.
     regional = daily[daily.model.eq(PEAK_MODELS[1])]
     examples = []
     for q in (.5, .9):
@@ -71,6 +78,7 @@ def audit_peaks():
     pd.concat(examples).to_csv(OUT / "example_curves.csv", index=False)
 
 
+# Test heat-history inputs and the latest same-hour demand.
 def compare_heat_history(recent_demand=False):
     temps = temperatures()
     weather, arms = regional_inputs(temps)
@@ -90,6 +98,8 @@ def compare_heat_history(recent_demand=False):
         matched = matched.dropna(subset=[recent])
     train = matched[matched.split.eq("Training")]
     valid = matched[matched.split.eq("Validation")]
+
+    # Reuse the day groups from the summer peak comparison.
     daily = pd.read_csv(OUT / "daily.csv").query("model == 'Three city degrees'")
     groups = {"All validation": valid.split.eq("Validation"),
               "Summer": valid.market_date.isin(daily.date),
@@ -105,6 +115,8 @@ def compare_heat_history(recent_demand=False):
     if recent_demand:
         selected = base + list(history)
         configurations = {"Selected weather model": selected, "Add last complete day same hour": selected + [recent]}
+
+    # Fit each option and compare hourly and daily peak errors.
     for arm, cols in configurations.items():
         model = clone(MODELS["Histogram gradient boosting"]).fit(train[cols], train[target])
         pred = pd.Series(model.predict(valid[cols]), index=valid.index)
@@ -122,6 +134,7 @@ def compare_heat_history(recent_demand=False):
     print(results.round(1).to_string(index=False))
 
 
+# Plot observed and predicted demand for the two example days.
 def plot_peaks():
     import csv
     from pathlib import Path

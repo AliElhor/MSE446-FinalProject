@@ -18,6 +18,8 @@ def history_features(temps, issue):
     latest = pd.Series(local, index=temps.index).clip(lower=dates + pd.Timedelta(hours=6))
     if ((latest.reindex(issue.index) - pd.Timedelta(hours=48)) >= issue).any():
         raise ValueError("Nominal weather issue time reaches the forecast cutoff")
+
+    # Build the overnight and previous-day weather summaries.
     overnight = temps.loc[local.hour <= 6].groupby(dates[local.hour <= 6])
     minimum = overnight.min().where(overnight.count().eq(7))
     overnight_rows = minimum.reindex(dates).set_axis(temps.index)

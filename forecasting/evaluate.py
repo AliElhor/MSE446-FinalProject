@@ -23,6 +23,7 @@ def score_group(sample, split, group):
         }
 
 
+# Compare the trained model with the previous-week forecast.
 def evaluate(args):
     data, spec = dataset(args.run)
     fit = joblib.load(ROOT / "models" / args.run / "mlp.joblib")
@@ -35,11 +36,15 @@ def evaluate(args):
     for split in ("Validation","Test"):
         # Score both models only where the week-ago benchmark is available.
         rows = data[data.split.eq(split)].dropna(subset=cols + [TARGET, BASELINE])
+
+        # Make predictions and convert them back to MW.
         scaled = fit["model"].predict(fit["inputs"].transform(rows[cols]))
         pred = rows[["market_date","issue_time_utc","target_start_utc",TARGET]].copy()
         pred["MLP"] = fit["target"].inverse_transform(scaled[:,None]).ravel()
         pred["Weekly persistence"] = rows[BASELINE]
         pred.to_csv(out / f"{split.lower()}_predictions.csv.gz", index=False)
+
+        # Report summer errors as well as the full-year results.
         summer = pred.market_date.str[5:7].isin(["06", "07", "08"])
         for group, sample in (("All hours", pred), ("Summer", pred.loc[summer])):
             scores.extend(score_group(sample, split, group))

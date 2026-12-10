@@ -31,11 +31,15 @@ def train_weather(weather, sources, run_name="weather"):
     margin = (pd.to_datetime(data.issue_time_utc, utc=True) - nominal_time).dt.total_seconds() / 3600
     if not margin.between(13, 36).all():
         raise ValueError("Unexpected weather lead relative to forecast issuance")
+
+    # Compare raw temperature with heating and cooling inputs.
     data["heating_deg_c"] = (18 - data.forecast_temp_c).clip(lower=0)
     data["cooling_deg_c"] = (data.forecast_temp_c - 18).clip(lower=0)
     sets = {"No weather": CURRENT_LOAD_CALENDAR,
             "Raw temperature": CURRENT_LOAD_CALENDAR + ["forecast_temp_c"],
             "Heating and cooling": CURRENT_LOAD_CALENDAR + ["heating_deg_c", "cooling_deg_c"]}
+
+    # Use matching hours for all weather options.
     eligible = data[CURRENT_LOAD_CALENDAR + ["forecast_temp_c", "ontario_demand_mw"]].notna().all(axis=1)
     coverage = {}
     for split, group in data.groupby("split"):
@@ -56,6 +60,8 @@ def train_weather(weather, sources, run_name="weather"):
     with ThreadPoolExecutor(max_workers=3) as pool:
         preds = dict(pool.map(fit, [(m, s) for m in MODELS for s in sets]))
     metrics = score(evaluation, preds, peak)
+
+    # Also check the high-demand summer hours.
     summer = pd.to_datetime(evaluation.market_date).dt.month.isin([6, 7, 8])
     peak_rows = []
     for split in ("Validation", "Test"):
@@ -72,6 +78,8 @@ def train_weather(weather, sources, run_name="weather"):
     for (name, features), pred in preds.items():
         hourly[f"{name} | {features} | prediction MW"] = pred
     hourly.to_csv(ROOT / "data/processed" / f"{run_name}_predictions.csv.gz", index=False)
+
+    # Record the missing weather periods alongside the results.
     missing = weather.isna()
     gaps = []
     for _, block in weather[missing].groupby((missing != missing.shift()).cumsum()[missing]):
@@ -84,6 +92,7 @@ def train_weather(weather, sources, run_name="weather"):
     print(metrics[metrics.subset.eq("All hours")].pivot_table(index=["model","feature_set"],columns="split",values="mae_mw"))
 
 
+# Build the temperature inputs for each city comparison.
 def regional_inputs(temps):
     data = temps.copy()
     arms = {"Toronto raw": ["Toronto"], "Three raw": list(CITIES)}
@@ -97,6 +106,7 @@ def regional_inputs(temps):
     return data, arms
 
 
+# Count usable hours and missing weather for each split.
 def coverage_by_split(data):
     rows = []
     for split, scheduled in data.groupby("split"):
@@ -114,6 +124,8 @@ def coverage_by_split(data):
 def ensemble_predictions(train, valid, preds):
     """Choose nonnegative weights summing to one using 2022 and 2023 predictions."""
     name = "Histogram gradient boosting"
+
+    # Use earlier years to choose the city weights.
     folds = []
     for year in (2022, 2023):
         earlier = train[train.market_date <= f"{year-1}-12-30"]
@@ -134,6 +146,8 @@ def ensemble_predictions(train, valid, preds):
     # These predictions come from models trained only on earlier dates.
     global_weights = learn(oof)
     preds[name, "Learned city prediction weights"] = outputs @ global_weights
+
+    # Repeat the weight selection for each season.
     seasonal = np.empty(len(valid))
     weights = {"Global":global_weights.tolist()}
     for start_month in (12,3,6,9):
@@ -147,6 +161,7 @@ def ensemble_predictions(train, valid, preds):
     return weights
 
 
+# Compare individual cities, combined inputs and averaged forecasts.
 def compare_cities(audit_only=False):
     frame, metadata = read_temperatures(CITIES)
     temps = {city: frame[city] for city in CITIES}
@@ -157,6 +172,8 @@ def compare_cities(audit_only=False):
     data = data.loc[data.market_date.ge("2021-03-01")].join(features,validate="one_to_one")
     output = ROOT / "results/regional_weather"
     output.mkdir(parents=True, exist_ok=True)
+
+    # Check which cities have weather for the same hours.
     presence = pd.DataFrame(temps).notna()
     mismatches = presence.loc[presence.any(axis=1) & ~presence.all(axis=1)]
     mismatches.to_csv(output / "city_hour_mismatches.csv", index_label="valid_utc")
@@ -169,6 +186,8 @@ def compare_cities(audit_only=False):
     margin = pd.to_datetime(data.issue_time_utc,utc=True) - (data.index - pd.Timedelta(hours=48))
     if not margin.between(pd.Timedelta(hours=13),pd.Timedelta(hours=36)).all():
         raise ValueError("Unexpected weather cutoff")
+
+    # Fit the city comparisons using one shared set of hours.
     available = data.dropna(subset=list(CITIES)+CURRENT_LOAD_CALENDAR+["ontario_demand_mw"])
     train = available[available.split.eq("Training")]
     valid = available[available.split.isin(["Validation","Test"])]
@@ -178,6 +197,8 @@ def compare_cities(audit_only=False):
         model = clone(MODELS[name]).fit(train[cols],train.ontario_demand_mw)
         return task,model.predict(valid[cols])
     tasks = [(m,a) for m in MODELS for a in arms]
+
+    # Add separate city forecasts for the weighted-average comparison.
     for city in ("Ottawa","London"):
         arms[city+" raw"] = [city]
         tasks.append(("Histogram gradient boosting",city+" raw"))
@@ -197,6 +218,7 @@ def compare_cities(audit_only=False):
     print(results.query("subset=='All hours'").pivot(index=["model","feature_set"],columns="split",values="mae_mw").round(1))
 
 
+# Compare a new demand model with correcting an older model.
 def compare_correction():
     model = MODELS["Histogram gradient boosting"]
     folder = ROOT / "data/processed"
@@ -209,6 +231,8 @@ def compare_correction():
     train = data[data.split.eq("Training") & data.market_date.ge("2021-03-01")]
     valid = data[data.split.isin(["Validation","Test"])]
     assert early.index.max() + pd.Timedelta(hours=1) < pd.to_datetime(train.issue_time_utc, utc=True).min()
+
+    # Load the direct model results for comparison.
     direct = pd.read_csv(folder / "weather_predictions.csv.gz", float_precision="round_trip")
     direct.index = pd.to_datetime(direct.target_start_utc, utc=True)
     assert direct.index.equals(valid.index)
@@ -221,6 +245,8 @@ def compare_correction():
         pred[f"Direct | {label}"] = direct[f"Histogram gradient boosting | {label} | prediction MW"]
         correction = clone(model).fit(train[cols], residual)
         pred[f"Frozen + correction | {label}"] = pred["Frozen base"] + correction.predict(valid[cols])
+
+    # Compare demand errors and the timing of daily peaks.
     rows, timing = [], []
     summer = pd.to_datetime(valid.market_date).dt.month.isin([6,7,8])
     peak = train.ontario_demand_mw.quantile(.9)

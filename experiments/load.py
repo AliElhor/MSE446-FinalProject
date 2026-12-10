@@ -10,6 +10,7 @@ import pandas as pd
 from sklearn.base import clone
 
 
+# Collect individual past readings for the load-window comparison.
 def ordered_windows(load, issue):
     recent = last_complete_day_load(load, issue)
     windows = {"Same hour 2 days ago": recent}
@@ -23,6 +24,7 @@ def ordered_windows(load, issue):
     return pd.DataFrame(windows, index=issue.index)
 
 
+# Combine demand, weather and load windows into one table.
 def load_window_data():
     folder = ROOT / "data/processed"
     target = "ontario_demand_mw"
@@ -42,6 +44,7 @@ def load_window_data():
     return data, base, recent, windows
 
 
+# Compare recent demand readings with the existing summaries.
 def compare_load_windows():
     folder = ROOT / "data/processed"
     target = "ontario_demand_mw"
@@ -49,6 +52,8 @@ def compare_load_windows():
     output = ROOT / "results/load_windows"
     output.mkdir(exist_ok=True)
     rows = []
+
+    # Compare load windows on validation and the selected inputs on 2025.
     for split in ["Test", "Validation"]:
         configs = {"Weather and heat history": base, "Add latest same hour": recent}
         required = recent.copy()
@@ -60,6 +65,8 @@ def compare_load_windows():
             # HE24 is already present as last_completed_day_he24_mw.
             configs["Latest same hour and full day"] = recent + list(windows.filter(like="Last complete day"))[:-1]
             required += list(windows)
+
+        # Keep the hours the same across all options in this split.
         matched = data.dropna(subset=required+[target])
         train = matched[matched.split.eq("Training")]
         valid = matched[matched.split.eq(split)]
@@ -67,6 +74,8 @@ def compare_load_windows():
         for name, cols in configs.items():
             model = clone(MODELS["Histogram gradient boosting"]).fit(train[cols], train[target])
             preds[name] = model.predict(valid[cols])
+
+        # Include the weekly baseline in the 2025 comparison.
         if split == "Test":
             preds["Previous-week persistence"] = valid.same_hour_7d_ago_mw
             saved = pd.read_csv(folder / "demand_calendar_predictions.csv.gz")
@@ -74,6 +83,8 @@ def compare_load_windows():
             pd.testing.assert_series_equal(preds["Previous-week persistence"].sort_index(),
                 benchmark.filter(like="Previous-week persistence").iloc[:, 0].sort_index(), check_names=False)
         preds.assign(actual_mw=valid[target]).to_csv(output / f"{split.lower()}_predictions.csv.gz")
+
+        # Summarize hourly error and daily peak error.
         for group, mask in {"All hours": valid.split.eq(split), "Summer": valid.index.tz_convert(EST).month.isin([6,7,8])}.items():
             obs = valid.loc[mask, target]
             dates = valid.loc[mask, "market_date"]

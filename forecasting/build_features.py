@@ -24,6 +24,7 @@ FEATURE_SETS = {
 # Later experiments omit the exact weekly lag; FEATURE_SETS keeps the original sets.
 CURRENT_LOAD_CALENDAR = HOUR_FEATURES + RECENT + WEEK[1:] + MONTH + CALENDAR
 
+# Get the Ontario holidays for a given year.
 def holiday_dates(year):
     def monday_on_or_after(month, day):
         start = date(year, month, day)
@@ -34,6 +35,7 @@ def holiday_dates(year):
             monday_on_or_after(10, 8), date(year, 12, 25), date(year, 12, 26)}
 
 
+# Add past demand and calendar inputs to each target hour.
 def build_features(targets):
     t = targets.copy()
     start = pd.DatetimeIndex(pd.to_datetime(t.target_start_utc, utc=True)).tz_convert(EST)
@@ -53,6 +55,7 @@ def build_features(targets):
         summaries = load.groupby(start.hour).rolling(days, min_periods=days).agg(["mean", "min", "max"])
         t[names] = summaries.droplevel(0).reindex(last_same_hour).to_numpy()
 
+    # Add the time-of-day, weekday and seasonal inputs.
     hour = 2 * np.pi * start.hour / 24
     for harmonic, names in [(1, HOUR_FEATURES[:2]), (2, HOUR_FEATURES[2:])]:
         t[names[0]] = np.sin(hour * harmonic)
@@ -67,6 +70,7 @@ def build_features(targets):
     return t
 
 
+# Get the same-hour reading from the last complete day.
 def last_complete_day_load(load, issue):
     source = issue.index - pd.Timedelta(days=2)
     cutoff = issue.dt.tz_convert(EST).dt.normalize()
