@@ -1,6 +1,7 @@
 import unittest
 import pandas as pd
-from experiments.compare_heat_history import history_features, last_complete_day_load
+from forecasting.weather import history_features
+from forecasting.build_features import last_complete_day_load
 
 
 class HeatHistoryTests(unittest.TestCase):

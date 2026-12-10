@@ -1,12 +1,13 @@
-"""Test load windows on 2024 and check the selected same-hour lag on 2025."""
+"""Compare ordered demand lags with the existing window summaries."""
+import argparse
+
+from experiments.demand import MODELS
+from experiments.weather import CITIES, regional_inputs
+from forecasting.build_features import CURRENT_LOAD_CALENDAR, last_complete_day_load
+from forecasting.common import EST, ROOT
+from forecasting.weather import history_features, read_temperatures
 import pandas as pd
 from sklearn.base import clone
-
-from experiments.audit_peaks import EST, temperatures
-from forecasting.build_features import CURRENT_LOAD_CALENDAR
-from experiments.compare_cities import regional_inputs
-from experiments.compare_heat_history import history_features, last_complete_day_load
-from experiments.train import MODELS, ROOT
 
 
 def ordered_windows(load, issue):
@@ -32,7 +33,7 @@ def load_window_data():
     targets = pd.read_csv(folder / "targets.csv", usecols=["target_start_utc", target])
     targets.index = pd.to_datetime(targets.target_start_utc, utc=True)
     windows = ordered_windows(targets[target], issue)
-    temps = temperatures()
+    temps = read_temperatures(CITIES)[0]
     weather, sets = regional_inputs(temps)
     history = history_features(temps, issue)
     base = CURRENT_LOAD_CALENDAR + sets["Three city degrees"] + list(history)
@@ -41,7 +42,7 @@ def load_window_data():
     return data, base, recent, windows
 
 
-def main():
+def compare_load_windows():
     folder = ROOT / "data/processed"
     target = "ontario_demand_mw"
     data, base, recent, windows = load_window_data()
@@ -86,6 +87,12 @@ def main():
     scores = pd.DataFrame(rows)
     scores.to_csv(output / "metrics.csv", index=False)
     print(scores.round(1).to_string(index=False))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    compare_load_windows()
 
 
 if __name__ == "__main__":

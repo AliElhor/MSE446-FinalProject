@@ -1,6 +1,6 @@
 # Day-ahead Ontario demand: demand and calendar experiments
 
-This report records the initial demand/calendar study and its follow-up comparisons. Later weather and neural-network results are in [the experiment guide](../../experiments/README.md); the final model's scores are in [results/final](../final/README.md).
+This report records the initial demand/calendar study and its follow-up comparisons. Later weather and neural-network results are in [the experiment guide](../../experiments/README.md); the final model's scores are in [final scores](../final/metrics.csv).
 
 Random forest with load history and calendar features had the lowest 2024 validation MAE (751.3 MW). Its frozen fit scored 864.6 MW MAE, 1,208.5 MW RMSE and 5.03% MAPE on the common 2025 hours. Linear regression with the same inputs recorded the lowest 2025 MAE (830.1 MW). Model selection used validation MAE.
 

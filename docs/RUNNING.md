@@ -2,7 +2,7 @@
 
 ## Set up
 
-Follow the [README setup commands](../README.md#run-the-project) to clone the repository and install `requirements.txt` in a virtual environment. Use Python 3.11 for the setup shown there. The original results used CPython 3.8.10. Keep the pinned package versions when comparing predictions with the saved results; newer Python releases may not support these older packages.
+Follow the [README setup commands](../README.md#run-the-project) to open the submission folder and install `requirements.txt` in a virtual environment. Use Python 3.11 for the setup shown there. The original results used CPython 3.8.10. Keep the pinned package versions when comparing predictions with the saved results; newer Python releases may not support these older packages.
 
 The default pipeline, unit tests and final prediction check also pass on Windows with CPython 3.11.3 and the pinned requirements.
 
@@ -86,7 +86,7 @@ python -m unittest discover -s tests -v
 python tests/verify_final.py
 ```
 
-The tests use local data and do not need a trained model. Run the second command after the default pipeline has finished. It checks feature and row counts, target timestamps, observations and every MLP prediction against `results/sudbury/`. It should print:
+The tests use local data and do not need a trained model. Run the second command after the default pipeline has finished. It checks feature and row counts, target timestamps, observations and every MLP prediction against `tests/fixtures/final/`. It should print:
 
 ```text
 validation: 8297 hourly targets and predictions match
@@ -105,8 +105,8 @@ It only checks the default configuration, not named feature experiments. See [th
 | Missing `features.json` or `hours.csv.gz` | Run `prepare` with the same `--run` name. |
 | Missing `mlp.joblib` | Run `train` with the same `--run` name. |
 | Prepared data differs from the model | Rerun `prepare`, `train` and `evaluate` for that run, in order. |
-| Source CSV checksum mismatch | Check for edited files or changed line endings. `.gitattributes` preserves the original endings: CRLF for IESO 2002–2017, LF for IESO 2018–2025 and weather. Use a fresh clone of this revision to rule out local changes. |
+| Source CSV checksum mismatch | Check for edited files or changed line endings. `.gitattributes` preserves the exact source bytes in checkouts and archives. Use a fresh clone of this revision to rule out local changes. |
 | Final prediction check fails | Confirm the default options, pinned packages and unchanged source data. Numerical libraries can differ across platforms; inspect the mismatch before changing any tolerance. |
 | Earlier experiment reports a missing input file | Follow the prerequisites in the [experiment guide](../experiments/README.md). |
 
-The final pipeline needs no network access after installation. The optional download tools in `legacy/` do contact external services and can retrieve revised data.
+The submission needs no network access after installation. Download utilities and the original development layout are preserved on `codex/clear-comments-and-run-docs`.

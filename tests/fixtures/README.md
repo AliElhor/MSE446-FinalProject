@@ -1,3 +1,5 @@
-# Weather fixture
+# Reference predictions
 
-toronto_2021-04-01.json is a single UTC day from the previous-runs API. The weather tests use it to exercise units, null handling and the expected hourly grid without contacting Open-Meteo.
+`final/validation_predictions.csv.gz` and `final/test_predictions.csv.gz` are the original three-city/four-city comparison predictions, moved unchanged from `results/sudbury/`. The `Add Sudbury` column is the four-city reference used by `tests/verify_final.py`.
+
+Keep these independent of generated results. Running the forecasting pipeline does not replace them. The checker compares target timestamps, observed demand and every four-city prediction.

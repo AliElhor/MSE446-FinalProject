@@ -2,8 +2,8 @@ import unittest
 
 import pandas as pd
 
-from experiments.audit_peaks import EST
-from experiments.compare_load_windows import ordered_windows
+from forecasting.common import EST
+from experiments.load import ordered_windows
 
 
 class LoadWindowsTests(unittest.TestCase):

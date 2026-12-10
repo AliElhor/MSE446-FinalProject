@@ -3,6 +3,7 @@ import unittest
 import pandas as pd
 
 from forecasting.build_targets import build_targets
+from forecasting.common import start_time
 
 
 class TargetTests(unittest.TestCase):
@@ -25,3 +26,16 @@ class TargetTests(unittest.TestCase):
                               "Ontario Demand": [13000, 14000]})
         with self.assertRaises(ValueError):
             build_targets(frame)
+
+    def test_hour_labels_are_validated(self):
+        for hour in ("0", "25", "1.5", "", "one"):
+            with self.subTest(hour=hour), self.assertRaises(ValueError):
+                start_time("2024-01-01", hour)
+
+    def test_fixed_est_across_year_end_and_clock_change(self):
+        end = pd.Timestamp(start_time("2024-12-31", "24")).tz_convert("UTC")
+        self.assertEqual(end, pd.Timestamp("2025-01-01 04:00", tz="UTC"))
+        civil = [pd.Timestamp(start_time("2024-11-03", hour)).tz_convert("America/Toronto")
+                 for hour in ("1", "2")]
+        self.assertEqual([stamp.hour for stamp in civil], [1, 1])
+        self.assertNotEqual(civil[0].utcoffset(), civil[1].utcoffset())

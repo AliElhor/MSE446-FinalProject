@@ -1,15 +1,15 @@
-"""Choose epochs on a 2023 holdout, then train a fresh MLP on all training rows."""
+"""Compare neural-network size, training duration and forecast cities."""
 import argparse
 import json
+from types import SimpleNamespace
 
-from experiments.train import ROOT
-from experiments.compare_load_windows import load_window_data
+from experiments.load import load_window_data
+from forecasting.common import ROOT, TARGET
+from forecasting.prepare import CITIES, WEATHER, feature_table
 import numpy as np
 import pandas as pd
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
-
-TARGET = "ontario_demand_mw"
 
 
 def fit_epochs(train, evaluation, columns, epochs, select=False, layers=(64, 32), trace=None, seed=446):
@@ -37,24 +37,17 @@ def fit_epochs(train, evaluation, columns, epochs, select=False, layers=(64, 32)
     return prediction, losses
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--follow-up", action="store_true", help="Evaluate the frozen fit on 2025")
-    parser.add_argument("--architecture", choices=["64x32", "128x64", "128x64x32"], default="64x32")
-    parser.add_argument("--epoch-audit", action="store_true", help="Check 50 epochs on the internal split")
-    args = parser.parse_args()
-    if args.epoch_audit and args.follow_up:
-        parser.error("Choose either the internal epoch audit or the 2025 follow-up")
-    layers = tuple(map(int, args.architecture.split("x")))
+def compare_mlp(architecture="64x32", follow_up=False, epoch_audit=False):
+    layers = tuple(map(int, architecture.split("x")))
     out = ROOT / "results/mlp"
-    if args.architecture != "64x32":
-        out = out / args.architecture
+    if architecture != "64x32":
+        out = out / architecture
     data, _, columns, _ = load_window_data()
     matched = data.dropna(subset=columns + [TARGET])
     train = matched[matched.split.eq("Training")]
     valid = matched[matched.split.eq("Validation")]
     split = "Validation"
-    if args.follow_up:
+    if follow_up:
         record = json.loads((out / "training.json").read_text())
         if columns != record["features"] or len(train) != record["final_training_hours"]:
             raise ValueError("Features or training row count changed since validation")
@@ -72,7 +65,7 @@ def main():
     else:
         inner = train[train.market_date.lt("2023-06-30")]
         stopping = train[train.market_date.ge("2023-07-01")]
-        if args.epoch_audit:
+        if epoch_audit:
             trace = []
             fit_epochs(inner, stopping, columns, 50, select=True, layers=layers, trace=trace)
             curve = pd.DataFrame(trace)
@@ -102,13 +95,53 @@ def main():
                              rmse_mw=np.sqrt(error.pow(2).mean()), mape_pct=100*(error.abs()/actual).mean(),
                              complete_days=len(peak), peak_mae_mw=peak.abs().mean(), peak_bias_mw=peak.mean()))
     scores = pd.DataFrame(rows)
-    scores.to_csv(out / ("follow_up_metrics.csv" if args.follow_up else "metrics.csv"), index=False)
-    if not args.follow_up:
+    scores.to_csv(out / ("follow_up_metrics.csv" if follow_up else "metrics.csv"), index=False)
+    if not follow_up:
         (out / "training.json").write_text(json.dumps(dict(hidden_layers=layers, selected_epochs=epochs,
             internal_mae_by_epoch=losses, features=columns, inner_fit_hours=len(inner),
             stopping_hours=len(stopping), final_training_hours=len(train)), indent=2)+"\n")
     print("Selected epochs:", epochs)
     print(scores.round(1).to_string(index=False))
+
+
+def compare_geography(city):
+    cities = CITIES[:CITIES.index(city)+1]
+    data, five_or_four = feature_table(SimpleNamespace(cities=cities, weather=WEATHER[:4],
+        calendar=True, load=["latest","week","month","same-hour"]))
+    previous = [c for c in five_or_four if not c.startswith(city+" ")]
+    # Use the same complete rows for both city configurations.
+    matched = data.dropna(subset=five_or_four + [TARGET])
+    train = matched[matched.split.eq("Training")]
+    splits = ["Validation","Test"] if city == "Sudbury" else ["Validation"]
+    seeds = [446] if city == "Sudbury" else [446,447,448]
+    rows = []
+    for split in splits:
+        valid = matched[matched.split.eq(split)]
+        summer = valid.market_date.str.slice(5, 7).isin(["06","07","08"])
+        for seed in seeds:
+            for name, cols in [("Existing cities", previous), ("Add "+city, five_or_four)]:
+                pred, _ = fit_epochs(train, valid, cols, 9, seed=seed)
+                err = pred - valid[TARGET]
+                rows.append(dict(split=split, seed=seed, model=name, training_hours=len(train),
+                                 hours=len(valid), mae_mw=err.abs().mean(), summer_mae_mw=err[summer].abs().mean()))
+    scores = pd.DataFrame(rows)
+    folder = ROOT / "results/geography"
+    folder.mkdir(exist_ok=True, parents=True)
+    scores.to_csv(folder/(city.lower()+".csv"), index=False)
+    print(scores.round(2).to_string(index=False))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("study", choices=["validation", "follow-up", "epochs", "Sudbury", "Windsor"])
+    parser.add_argument("--architecture", choices=["64x32", "128x64", "128x64x32"], default="64x32")
+    args = parser.parse_args()
+    if args.study in ("Sudbury", "Windsor"):
+        if args.architecture != "64x32":
+            parser.error("City comparisons use the fixed 64x32 architecture")
+        compare_geography(args.study)
+    else:
+        compare_mlp(args.architecture, follow_up=args.study == "follow-up", epoch_audit=args.study == "epochs")
 
 
 if __name__ == "__main__":

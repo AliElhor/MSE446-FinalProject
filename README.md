@@ -6,10 +6,9 @@ The selected neural network had **575 MW mean absolute error (3.37% MAPE)** acro
 
 ## Run the project
 
-You need Git and Python. The original results used CPython 3.8.10; the setup below uses Python 3.11 with the same pinned packages. Run these commands in a terminal:
+Extract the submission archive or check out the `submission` branch. You need Python. The original results used CPython 3.8.10; the setup below uses Python 3.11 with the same pinned packages. Run these commands in a terminal:
 
 ```sh
-git clone https://github.com/AliElhor/MSE446-FinalProject.git
 cd MSE446-FinalProject
 ```
 
@@ -68,5 +67,17 @@ This is a historical replay. The annual demand files contain final values, and t
 | [experiments](experiments/README.md) | Earlier comparisons and commands to reproduce them |
 | [results](results/README.md) | Saved metrics and predictions |
 | [tests](tests/README.md) | Offline tests and the final prediction check |
-| [legacy](legacy/README.md) | Optional data download and audit tools |
-| [docs](docs/README.md) | Run guide, data audit and model decisions |
+| [docs](docs/RUNNING.md) | Run guide, data audit and model decisions |
+
+
+## Submission branch
+
+The submission keeps the final pipeline, six comparison modules, required input data, saved results and reproducibility tests. The full development version, including acquisition tools and older data, is preserved on `codex/clear-comments-and-run-docs`.
+
+In a Git checkout, the full version is also preserved at commit `73729cb`. To return to its branch after committing any new work:
+
+```sh
+git switch codex/clear-comments-and-run-docs
+```
+
+Use `git switch submission` to return here. A ZIP submission contains only the tracked project files, so no virtual environment, trained model or intermediate data is needed from the author's machine.

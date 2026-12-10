@@ -1,14 +1,18 @@
 # Forecast inputs
 
-| Dataset | Local files | Units and coverage |
+All inputs needed by the final model and retained comparisons are included. After installing the Python packages, these runs work offline.
+
+| Dataset | Files | Coverage |
 |---|---|---|
-| IESO Hourly Demand Report | `raw/official/YYYY/PUB_Demand_YYYY.csv` and `source.json` | Annual snapshots for 2002–2025; 2002 starts May 1. The target is Ontario Demand in MW. Hour ending 1 means 00:00–01:00 fixed EST. |
-| Open-Meteo GFS day-2 forecasts | `weather/gfs_day2.csv` and `weather/sources.json` | UTC valid hours and five city temperatures in °C. March 1, 2021 through January 1, 2026 inclusive: 42,432 timestamps. Blank cells mean no forecast was available. |
+| IESO hourly demand | `raw/official/YYYY/PUB_Demand_YYYY.csv` and each year's `source.json` | 2017–2025; Ontario Demand in MW. Hour ending 1 means 00:00–01:00 fixed EST. |
+| Open-Meteo GFS day-2 forecasts | `weather/gfs_day2.csv` and `weather/sources.json` | March 1, 2021 through January 1, 2026 inclusive; 42,432 UTC valid hours and five city temperatures in °C. |
 
-Both datasets are included. The final pipeline checks their SHA-256 hashes before use. The demand hashes are in [the audit manifest](../docs/official_audit_sources.json). The weather manifest records the monthly request URLs, coordinates, model, lead time, retrieval times, checksums and missing counts.
+The earliest comparison trains from January 2018. The 2017 file supplies its 7-day and 28-day demand history. The final model trains from March 2021. Earlier demand snapshots and download utilities remain on `codex/clear-comments-and-run-docs`.
 
-Keep the source CSVs unchanged, including their line endings. IESO files from 2002–2017 use CRLF; those from 2018–2025 and the weather CSV use LF. The repository's `.gitattributes` sets these endings on checkout.
+The demand files contain 78,887 observations. May 1, 2025 HE1 is missing; preparation keeps that scheduled hour with a blank observation. Blank weather cells also remain missing. No values are filled in for training or scoring.
 
-`data/processed/` is generated locally and is not tracked. The original monthly weather JSON cache is also not tracked. The [legacy tools](../legacy/README.md) can download it and rebuild the weather CSV, but provider revisions may change the results.
+The pipeline verifies the source CSVs against [the demand manifest](../docs/official_audit_sources.json) and the weather manifest. Source records include URLs, retrieval times and SHA-256 hashes. Keep the CSV bytes unchanged. Git attributes prevent line-ending conversion so checked-out files and submission archives preserve the recorded hashes.
 
-Sources and terms: [IESO demand archive](https://reports-public.ieso.ca/public/Demand/), [IESO Terms of Use](https://ieso.ca/Terms-of-Use), [Open-Meteo Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api), [Open-Meteo terms and attribution](https://open-meteo.com/en/terms).
+`data/processed/` is generated locally and is not included in the submission archive. It contains feature tables, manifests and intermediate experiment predictions.
+
+Sources: [IESO demand archive](https://reports-public.ieso.ca/public/Demand/), [IESO Terms of Use](https://ieso.ca/Terms-of-Use), [Open-Meteo Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api), [Open-Meteo terms and attribution](https://open-meteo.com/en/terms).

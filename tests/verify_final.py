@@ -14,7 +14,7 @@ def main():
     assert len(spec["columns"]) == 34
     for split, count in [("validation", 8297), ("test", 8731)]:
         filename = split + "_predictions.csv.gz"
-        reference = pd.read_csv(ROOT/"results/sudbury"/filename, index_col="target_start_utc")
+        reference = pd.read_csv(ROOT/"tests/fixtures/final"/filename, index_col="target_start_utc")
         replay = pd.read_csv(ROOT/"results/final"/filename, index_col="target_start_utc")
         assert len(replay) == count and replay.index.is_unique
         pd.testing.assert_index_equal(reference.index, replay.index)

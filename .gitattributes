@@ -1,8 +1,6 @@
 *.py text eol=lf
 *.md text eol=lf
 
-# Match the original snapshots' line endings so SHA-256 checks work on every OS.
-data/raw/official/**/*.csv text eol=lf
-data/raw/official/200[2-9]/*.csv text eol=crlf
-data/raw/official/201[0-7]/*.csv text eol=crlf
-data/weather/gfs_day2.csv text eol=lf
+# Preserve audited source bytes in both Git checkouts and downloaded archives.
+data/raw/official/**/*.csv -text whitespace=cr-at-eol
+data/weather/gfs_day2.csv -text

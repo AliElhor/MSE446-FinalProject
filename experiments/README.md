@@ -1,113 +1,113 @@
-# Reproducing the experiments
+# Model and feature comparisons
 
-The final model runs with `python -m forecasting`; none of the steps below are needed for that command. These scripts reproduce the comparisons that led to the final model.
+The submission groups the original studies into six modules. The final model still runs with `python -m forecasting`; these experiments explain how it was chosen.
 
-Run everything from the repository root in the [project environment](../docs/RUNNING.md#set-up). Commands use the bundled CSVs and work offline. Most scripts write to fixed locations in `results/` and replace earlier outputs there. The early demand/calendar study trains on 2018–2023; weather comparisons start in March 2021. Read each result with its own dates and hour counts.
+Run commands from the repository root in the [project environment](../docs/RUNNING.md). Each module accepts `--help`. The studies use bundled data and replace files in their named result folders. Demand/calendar comparisons train on 2018–2023; weather comparisons start in March 2021. Both use 2024 for selection and the previously inspected 2025 for follow-up.
 
-## Prepare the shared inputs
+The saved tables are the original study results. Replaying the unchanged development code on Windows with Python 3.11.3 reproduced the submission code's boosted-tree scores, but some differ from those saved tables. For example, the full demand/calendar model gave 765.339 MW validation MAE here versus the saved 764.160 MW. The prepared inputs were identical. This difference predates the consolidation; the final MLP still matches all 17,028 saved validation and follow-up predictions within 0.000001 MW.
 
-```sh
-python -m experiments.prepare_history
-```
-
-This writes `data/processed/targets.csv` and `data/processed/demand_calendar_features.csv.gz`. It fits no models. Run it before the comparisons below, except the standalone city tests and the plot made from saved examples.
-
-## Demand and calendar features
+## 1. Demand and calendar inputs
 
 ```sh
-python -m experiments.train --workers 3
-python -m experiments.ablate
-python -m experiments.compare_weekdays
-python -m experiments.compare_losses
+python -m experiments.demand prepare
+python -m experiments.demand train
 ```
 
-The first command compares linear regression, random forest and histogram gradient boosting. Use `--workers 1` to run its fits sequentially. It also writes `data/processed/demand_calendar_predictions.csv.gz`, which later comparisons need.
+Preparation writes `data/processed/targets.csv` and `demand_calendar_features.csv.gz`. Training compares linear regression, random forest and histogram gradient boosting, and writes the weekly benchmark to `data/processed/demand_calendar_predictions.csv.gz`. Use `--workers 1` to run the initial fits sequentially.
 
-The other commands test feature groups, weekday encodings and training losses. They only need the shared preparation. Results go to [results/demand_calendar](../results/demand_calendar/README.md).
-
-## Weather, summer peaks and load history
-
-Run these in order after shared preparation:
+Optional feature and loss comparisons, after preparation:
 
 ```sh
-python -m experiments.train_weather
-python -m experiments.compare_correction
-python -m experiments.compare_cities
-python -m experiments.audit_peaks
-python -m experiments.compare_heat_history
-python -m experiments.compare_heat_history --recent-demand
+python -m experiments.demand ablation
+python -m experiments.demand weekdays
+python -m experiments.demand losses
 ```
 
-| Command | Extra prerequisite | Output |
-|---|---|---|
-| `train_weather` | None | Toronto weather comparison in `results/weather/`; `data/processed/weather_predictions.csv.gz` |
-| `compare_correction` | `train_weather` | Direct fitting versus correcting an older model in `results/correction/` |
-| `compare_cities` | None | Regional scores in `results/regional_weather/`; `data/processed/regional_predictions.csv.gz` |
-| `audit_peaks` | `compare_cities` | Summer summaries, day labels and example curves in `results/summer_peaks/` |
-| `compare_heat_history` | `audit_peaks` | `results/summer_peaks/heat_history.csv` |
-| `compare_heat_history --recent-demand` | `audit_peaks` | `results/summer_peaks/recent_demand.csv` |
+`python -m experiments.demand all` runs preparation and all four comparisons. Results go to `results/demand_calendar/`.
 
-To check regional weather coverage without fitting models, run `python -m experiments.compare_cities --audit-only` after shared preparation.
+## 2. Weather inputs
 
-Next, compare load windows:
+After demand preparation:
 
 ```sh
-python -m experiments.compare_load_windows
+python -m experiments.weather toronto
+python -m experiments.weather regional
 ```
 
-This needs shared preparation and the predictions from `experiments.train`. It rebuilds its weather features directly from the bundled CSV and does not need the earlier weather fits. It writes validation and follow-up predictions to [results/load_windows](../results/load_windows/README.md).
+These compare raw temperatures, heating/cooling degrees, multiple cities and combinations of city predictions. They write `data/processed/weather_predictions.csv.gz` and `regional_predictions.csv.gz`, with scores in `results/weather/` and `results/regional_weather/`.
 
-## Neural networks
+`python -m experiments.weather coverage` checks city coverage without fitting. After the Toronto study, `python -m experiments.weather correction` compares fitting demand directly with correcting an older model's errors.
 
-After shared preparation and the load-window comparison:
+## 3. Summer peaks and heat history
+
+After the regional weather comparison:
 
 ```sh
-python -m experiments.compare_mlp
-python -m experiments.compare_mlp --follow-up
+python -m experiments.heat peaks
+python -m experiments.heat features
+python -m experiments.heat recent
 ```
 
-The first command selects the training duration using an internal 2023 holdout, fits the three-city MLP and saves 2024 predictions. The second reads that training record, checks the 2024 predictions and scores 2025. Results go to [results/mlp](../results/mlp/README.md).
+The first command labels complete summer days and summarizes peak errors. The others test overnight temperatures, preceding cooling degrees and the latest same-hour demand reading. Results go to `results/summer_peaks/`.
 
-To compare larger networks on validation:
-
-```sh
-python -m experiments.compare_mlp --architecture 128x64
-python -m experiments.compare_mlp --architecture 128x64x32
-```
-
-Their outputs go into the corresponding subfolders of `results/mlp/`. Use `--epoch-audit`, optionally with `--architecture`, for the 50-epoch internal training curve. Do not combine `--epoch-audit` with `--follow-up`.
-
-## Daily forecasts and accuracy summaries
-
-After the default three-city MLP validation and follow-up runs:
-
-```sh
-python -m experiments.compare_daily
-python -m experiments.summarize_accuracy
-```
-
-The daily comparison also needs shared preparation; the accuracy summary needs the predictions from `experiments.train`. Outputs are [results/daily](../results/daily/README.md) and `results/mlp/accuracy_context.csv`. These describe the three-city MLP, not the final four-city model.
-
-## Standalone city comparisons
-
-```sh
-python -m experiments.geography Sudbury
-python -m experiments.geography Windsor
-```
-
-These build their own features directly from the bundled data. Sudbury compares three versus four cities using seed 446 on 2024 and 2025. Windsor compares four versus five cities using seeds 446, 447 and 448 on 2024.
-
-New runs write `results/geography/sudbury.csv` and `results/geography/windsor.csv`. They do not replace the original evidence in [results/sudbury](../results/sudbury/README.md) or [results/windsor](../results/windsor/README.md).
-
-## Plot the saved summer examples
-
-Plotting needs Matplotlib, which is optional and is not in the core requirements:
+To plot the included example curves, install the optional plotting dependency while keeping the core packages pinned:
 
 ```sh
 python -m pip install -r requirements.txt matplotlib==3.7.5
-python -m experiments.plot_summer_peaks
+python -m experiments.heat plot
 ```
 
-Including `requirements.txt` keeps the core package versions pinned while adding Matplotlib. The plot reads the included `results/summer_peaks/example_curves.csv` and writes `example_curves.png` in the same folder. To generate new example days, run `compare_cities` and `audit_peaks` first.
+This writes `results/summer_peaks/example_curves.png`. The included example CSV works without rerunning earlier studies.
 
-See [the decision log](../docs/DECISIONS.md) for why each model or feature was kept.
+## 4. Load windows
+
+After demand preparation and training:
+
+```sh
+python -m experiments.load
+```
+
+This rebuilds weather features from the bundled CSV and compares alternative load windows. It does not need saved weather fits. Outputs in `results/load_windows/` provide the boosted-tree reference for the neural-network comparison.
+
+## 5. Neural networks and forecast cities
+
+After demand preparation and the load-window comparison:
+
+```sh
+python -m experiments.mlp validation
+python -m experiments.mlp follow-up
+```
+
+The validation run selects epochs on an internal 2023 holdout and fits the three-city MLP. Follow-up checks the saved 2024 predictions before scoring 2025. Both write to `results/mlp/`.
+
+To compare architectures or inspect the internal training curve:
+
+```sh
+python -m experiments.mlp validation --architecture 128x64
+python -m experiments.mlp validation --architecture 128x64x32
+python -m experiments.mlp epochs
+```
+
+The architecture option also works with `epochs` and `follow-up`; run validation for that architecture before follow-up.
+
+The city studies prepare their own inputs and need no other experiment outputs:
+
+```sh
+python -m experiments.mlp Sudbury
+python -m experiments.mlp Windsor
+```
+
+Sudbury compares three versus four cities with seed 446 on both years. Windsor compares four versus five cities with three seeds on 2024. New scores go to `results/geography/`; the original score tables remain in `results/sudbury/` and `results/windsor/`.
+
+## 6. Daily forecasts and accuracy summaries
+
+After demand preparation, demand training and the three-city MLP validation/follow-up runs:
+
+```sh
+python -m experiments.evaluate daily
+python -m experiments.evaluate accuracy
+```
+
+The daily study compares daily regression with averages of hourly forecasts. The accuracy summary compares hourly errors with the weekly benchmark. Outputs go to `results/daily/` and `results/mlp/accuracy_context.csv`.
+
+See [the decision log](../docs/DECISIONS.md) for the findings and [the results guide](../results/README.md) for the saved evidence.
